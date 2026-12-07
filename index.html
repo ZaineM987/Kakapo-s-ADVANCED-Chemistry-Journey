@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kākāpō's Advanced Chemistry Journey (Core 50)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Phase 2: Macron-verified Google Fonts (Lora native bold + Inter UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Phase 6: Global Mobile Scroll Hygiene */
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ecf7f2;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            color: #133129;
+        }
+
+        /* Phase 2: Lock serif headings to Lora native bold with zero faux synthesis */
+        .heading-serif {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+        }
+
+        /* Phase 1: Pounamu / Aotearoa Fern-Mist Botanical Lab Grid */
+        .pounamu-grid {
+            background-color: #ecf7f2;
+            background-size: 38px 38px;
+            background-image:
+                radial-gradient(circle, rgba(15, 118, 110, 0.14) 2px, transparent 2px),
+                linear-gradient(180deg, rgba(236, 247, 242, 0.92) 0%, rgba(209, 240, 227, 0.55) 100%);
+            z-index: 0;
+        }
+
+        /* Rising Translucent Pounamu Chemistry Bubbles */
+        .chem-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(16, 185, 129, 0.18));
+            border: 1px solid rgba(15, 118, 110, 0.25);
+            animation: floatUp linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.55); opacity: 0; }
+            20% { opacity: 0.55; }
+            80% { opacity: 0.55; }
+            100% { transform: translateY(-20vh) scale(1.15); opacity: 0; }
+        }
+
+        /* Gentle Wildlife Floating & Celebration Bounce */
+        .animate-float { animation: float 3.2s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-12px) scale(1.03); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .animate-bounce-fast { animation: bounce-fast 0.55s infinite; }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        /* Pounamu Flask Glow */
+        .animate-pulse-glow { animation: pulse-glow 2.6s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 14px rgba(15, 118, 110, 0.22); border-color: rgba(16, 185, 129, 0.35); }
+            100% { box-shadow: 0 0 32px rgba(15, 118, 110, 0.48); border-color: rgba(15, 118, 110, 0.72); }
+        }
+
+        /* Tactile Experiential Buttons */
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(15, 61, 52, 0.18);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, background-color 0.2s ease;
+            touch-action: pan-y;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(4px) !important;
+            box-shadow: 0 0px 0px rgba(15, 61, 52, 0.18) !important;
+        }
+        .level-locked { filter: grayscale(90%) opacity(0.62); pointer-events: none; }
+
+        /* Gentle Error Shake */
+        .error-shake { animation: shake 0.42s cubic-bezier(.36, .07, .19, .97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+            40%, 60% { transform: translate3d(7px, 0, 0); }
+        }
+
+        /* Screen Slide Transitions */
+        .screen-container {
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Eco-Chemistry Confetti Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            animation: pop 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 120;
+            font-weight: 700;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.45) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Phase 7: Mastery-Driven Progress Flasks */
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 4px rgba(16, 185, 129, 0.72));
+            transform: scale(1.08);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.3);
+            transform: scale(0.88);
+            transition: all 0.3s;
+        }
+
+        /* Phase 6: Bulletproof Mobile Scroll Container */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(15, 118, 110, 0.08); border-radius: 8px; }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(15, 118, 110, 0.42);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* Phase 3: Active TTS Halo for Prompt, Option Cards & Feedback Banner */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.42) !important;
+            border-color: #d97706 !important;
+            transform: scale(1.01);
+        }
+
+        /* Speech Bubble Pointer */
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -18px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 18px 18px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -23px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 22px 22px 0;
+            border-style: solid;
+            border-color: #6ee7b7 transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        /* Swaying Aotearoa Ferns */
+        .fern-sway {
+            display: inline-block;
+            animation: sway 4.5s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+        @keyframes sway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        #level-visual .visual-emoji { font-size: 3.25rem; line-height: 1; }
+        @media (min-width: 640px) {
+            #level-visual .visual-emoji { font-size: 4.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pounamu Fern-Mist Botanical Lab Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden pounamu-grid">
+        <div class="chem-bubble w-14 h-14 left-[8%]" style="animation-duration: 9s; animation-delay: 0s;"></div>
+        <div class="chem-bubble w-24 h-24 left-[22%]" style="animation-duration: 13s; animation-delay: -4s;"></div>
+        <div class="chem-bubble w-12 h-12 left-[46%]" style="animation-duration: 7.5s; animation-delay: -2s;"></div>
+        <div class="chem-bubble w-28 h-28 left-[68%]" style="animation-duration: 15s; animation-delay: -7s;"></div>
+        <div class="chem-bubble w-16 h-16 left-[87%]" style="animation-duration: 10.5s; animation-delay: -1.5s;"></div>
+
+        <div class="absolute bottom-0 w-full h-1/3 bg-gradient-to-t from-emerald-200/40 via-teal-100/20 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 sm:left-10 text-7xl sm:text-8xl fern-sway opacity-45">🌿</div>
+        <div class="absolute bottom-2 right-4 sm:right-14 text-8xl sm:text-9xl fern-sway opacity-45" style="animation-delay: -2.2s;">🪴</div>
+    </div>
+
+    <!-- Phase 1: 10 Native Aotearoa Wildlife SVGs (Solid-Geometry, Zero <defs>/ID Collisions) -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kākāpō guide">
+            <ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(15,61,52,0.16)"/>
+            <path d="M26,78 Q12,92 18,104 Q32,96 38,88 Z" fill="#3a6332"/>
+            <path d="M48,94 L46,105 M41,105 L52,105 M72,94 L74,105 M68,105 L79,105" stroke="#8c7a5b" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="60" cy="68" rx="34" ry="33" fill="#4f8241"/>
+            <ellipse cx="62" cy="74" rx="22" ry="23" fill="#7aa657"/>
+            <path d="M48,68 Q62,72 76,68 M46,77 Q62,81 78,77 M50,86 Q62,89 74,86" stroke="#466e39" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+            <path d="M28,60 Q22,82 44,88 Q52,72 44,54 Z" fill="#3e6b34"/>
+            <path d="M92,60 Q98,82 76,88 Q68,72 76,54 Z" fill="#3e6b34"/>
+            <path d="M32,68 L39,70 M34,76 L41,78 M88,68 L81,70 M86,76 L79,78" stroke="#c7d887" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="60" cy="40" r="24" fill="#5c914b"/>
+            <ellipse cx="51" cy="41" rx="11" ry="11" fill="#8fb867"/>
+            <ellipse cx="69" cy="41" rx="11" ry="11" fill="#8fb867"/>
+            <circle cx="51" cy="39" r="3.6" fill="#18221b"/>
+            <circle cx="69" cy="39" r="3.6" fill="#18221b"/>
+            <circle cx="52.2" cy="37.8" r="1.3" fill="#ffffff"/>
+            <circle cx="70.2" cy="37.8" r="1.3" fill="#ffffff"/>
+            <path d="M52,48 L44,52 M53,51 L46,56 M68,48 L76,52 M67,51 L74,56" stroke="#d9e4a3" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M54,44 Q60,41 66,44 L60,56 Z" fill="#d8cfb8" stroke="#8f8368" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M40,26 Q60,18 80,26" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="51" cy="24" r="6.5" fill="#e0f2fe" stroke="#0f766e" stroke-width="2.5"/>
+            <circle cx="69" cy="24" r="6.5" fill="#e0f2fe" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="57.5" y1="24" x2="62.5" y2="24" stroke="#0f766e" stroke-width="2.5"/>
+            <path d="M48,22 Q50,20 53,22 M66,22 Q68,20 71,22" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-kekeno"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kekeno guide"><path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/><path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/><circle cx="65" cy="35" r="3" fill="#000"/><circle cx="66" cy="34" r="1" fill="#fff"/><circle cx="80" cy="32" r="4" fill="#1a1a1a"/><path d="M82,35 L95,40 M82,38 L93,45" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/></svg></template>
+    <template id="svg-kiwi"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kiwi guide"><path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/><circle cx="25" cy="45" r="15" fill="#5c4033"/><path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2.5" fill="#000"/><circle cx="21" cy="41" r="0.9" fill="#fff"/></svg></template>
+    <template id="svg-huntaway"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Huntaway guide"><path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#1f2937"/><path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c47029"/><circle cx="55" cy="40" r="4" fill="#c47029"/><path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c47029"/><path d="M35,35 C25,45 25,60 35,55 Z" fill="#111827"/><circle cx="85" cy="55" r="3" fill="#000"/><circle cx="65" cy="45" r="2.5" fill="#fff"/><circle cx="66" cy="45" r="1.5" fill="#000"/></svg></template>
+    <template id="svg-kea"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Kea guide"><path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/><ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/><path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/><circle cx="60" cy="35" r="18" fill="#5e6b45"/><path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/><circle cx="65" cy="32" r="2.5" fill="#000"/><circle cx="66" cy="31" r="0.9" fill="#fff"/><circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.65"/></svg></template>
+    <template id="svg-whio"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Whio guide"><ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/><circle cx="75" cy="40" r="15" fill="#5A6B7C"/><path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/><path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/><circle cx="78" cy="35" r="2.5" fill="#000"/><circle cx="79" cy="34" r="0.9" fill="#fff"/></svg></template>
+    <template id="svg-tui"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Tūī guide"><path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/><circle cx="55" cy="60" r="6" fill="#FFF"/><circle cx="65" cy="35" r="2.4" fill="#000"/><circle cx="66" cy="34" r="0.9" fill="#fff"/><path d="M68,32 Q85,35 68,40 Z" fill="#111"/></svg></template>
+    <template id="svg-ruru"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Ruru guide"><ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/><circle cx="50" cy="35" r="22" fill="#4A3020"/><circle cx="40" cy="35" r="8" fill="#F4C430"/><circle cx="60" cy="35" r="8" fill="#F4C430"/><circle cx="40" cy="35" r="3" fill="#000"/><circle cx="60" cy="35" r="3" fill="#000"/><circle cx="41" cy="34" r="1" fill="#fff"/><circle cx="61" cy="34" r="1" fill="#fff"/><path d="M45,45 L55,45 L50,55 Z" fill="#111"/></svg></template>
+    <template id="svg-takahe"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Takahē guide"><ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/><ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/><path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/><circle cx="75" cy="35" r="2.5" fill="#000"/><circle cx="76" cy="34" r="0.9" fill="#fff"/><path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4" stroke-linecap="round"/></svg></template>
+    <template id="svg-piwakawaka"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" aria-label="Pīwakawaka guide"><path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/><path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/><ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/><path d="M75,45 L85,42 L78,50 Z" fill="#333"/><circle cx="65" cy="40" r="3" fill="#000"/><circle cx="66" cy="39" r="1" fill="#fff"/><path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/><path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/><path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/></svg></template>
+
+    <!-- Phase 6: 5-Control Top-Right Utility Bar (Exact 172px @ 320px: 44 + 4*28 + 4*4 = 172px; sm:w-12 sm:h-12 on Desktop) -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex items-center gap-1 sm:gap-2 pointer-events-auto">
+        <button id="btn-speed" type="button" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full w-[44px] h-7 sm:w-auto sm:h-12 sm:px-3.5 flex items-center justify-center text-[11px] sm:text-sm font-bold border-2 sm:border-4 border-white shadow-md whitespace-nowrap" title="Cycle Speech Speed (0.96× / 0.84× / 1.08×)" aria-label="Cycle speech speed">0.96×</button>
+        <button id="btn-educator" type="button" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-4 border-white shadow-md" title="Educator Notes & Audio Settings" aria-label="Educator Notes">💡</button>
+        <button id="btn-music" type="button" data-silent-click="true" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-4 border-white shadow-md" title="Toggle Background Music" aria-label="Toggle Background Music">🎵</button>
+        <button id="btn-sfx" type="button" data-silent-click="true" class="game-btn bg-teal-600 hover:bg-teal-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-4 border-white shadow-md ring-2 sm:ring-4 ring-emerald-300" title="Toggle Sound Effects (ON)" aria-label="Toggle Sound Effects">🔔</button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-indigo-600 hover:bg-indigo-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-4 border-white shadow-md" title="Read Aloud / Stop Narration" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-12 sm:pt-20 pb-4 z-20 pointer-events-none">
+        <!-- Pounamu Hub Banner -->
+        <div class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-xl border-4 border-emerald-200 mb-3.5 sm:mb-5 text-center max-w-3xl w-[94%] mx-auto z-10 shrink-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-700 via-emerald-500 to-amber-400"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+                <div id="hub-kakapo-badge" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center"></div>
+                <div class="min-w-0">
+                    <!-- Phase 2: Lora 700 + pt-1.5 pb-0.5 to prevent macron clipping -->
+                    <h1 class="heading-serif pt-1.5 pb-0.5 text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-teal-800 via-emerald-700 to-teal-600 drop-shadow-sm">
+                        Kākāpō's Advanced Chemistry Journey
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-lg font-semibold mt-1" id="hub-instruction">
+                        Kia ora, Junior Kaitiaki! Investigate real-world chemistry across Aotearoa—from alpine ice to ocean pH.
+                    </p>
+                </div>
+            </div>
+            <!-- Core 50 Badge, Dual Live Progress & QA Unlock Controls -->
+            <div class="mt-3 pt-3 border-t border-emerald-100 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold border border-emerald-300">
+                    🧪 Core 50 • Ages 10–12 • NZC L3–4
+                </span>
+                <span id="hub-progress-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs sm:text-sm font-bold border border-teal-200">
+                    0 / 50 Concepts • 0 / 10 Stages
+                </span>
+                <button id="btn-qa-unlock" type="button" class="game-btn px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold border-2 border-amber-300" title="Unlock all 10 stages for educator preview or QA">
+                    🔓 QA Unlock All: OFF
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Map Grid -->
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-4xl px-4 scroll-area flex-1 min-h-0 pb-28 sm:pb-12 pointer-events-auto"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-14 sm:pt-20 pointer-events-none">
+
+        <!-- Phase 6: Top-Left Stack Capped at max-w-[40%] sm:max-w-[46%] (≥36px clearance at 320px) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3 pointer-events-auto max-w-[40%] sm:max-w-[46%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-600 hover:bg-rose-500 text-white rounded-full px-2.5 py-1 sm:px-5 sm:py-2.5 font-extrabold text-[11px] sm:text-base border-2 sm:border-4 border-white whitespace-nowrap shadow-md">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-1.5 sm:px-3.5 py-0.5 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-200 min-h-[24px] sm:min-h-[40px]" aria-label="Stage mastery progress"></div>
+        </div>
+
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 sm:px-8 pt-6 sm:pt-4 scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+                <!-- Speech-Bubble Prompt Card (Keyboard-Accessible Toggle Speak) -->
+                <div id="instruction-box" role="button" tabindex="0" data-silent-click="true" class="speech-bubble bg-white p-4 sm:p-6 rounded-3xl shadow-xl border-4 border-emerald-300 text-center w-full mb-7 sm:mb-8 transition-all duration-300 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300" title="Tap or press Enter to hear scenario read aloud">
+                    <div class="flex items-center justify-between gap-2 mb-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-teal-700">
+                        <span id="level-stage-badge" class="bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"></span>
+                        <span id="level-q-counter" class="text-slate-500"></span>
+                    </div>
+                    <p id="level-instruction" class="text-base sm:text-2xl font-bold text-slate-800 leading-relaxed"></p>
+                </div>
+
+                <!-- Phase 3: Unified Germane Feedback Banner (Field Clue / Self-Paced Schema Takeaway + Replay + Next Inquiry) -->
+                <div id="feedback-banner" class="hidden w-full mb-4 rounded-2xl p-3.5 sm:p-4 text-left shadow-lg border-4 transition-all duration-300" aria-live="polite">
+                    <div class="flex items-start gap-2.5 sm:gap-3">
+                        <span id="feedback-icon" class="text-xl sm:text-2xl shrink-0 mt-0.5">🧭</span>
+                        <div class="flex-1 min-w-0">
+                            <div id="feedback-label" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider"></div>
+                            <p id="feedback-text" class="text-sm sm:text-base font-semibold leading-snug mt-1"></p>
+                        </div>
+                        <button id="btn-listen-feedback" type="button" data-silent-click="true" class="game-btn shrink-0 w-10 h-10 rounded-xl bg-white/90 hover:bg-white border-2 border-black/15 flex items-center justify-center text-lg text-indigo-700" title="Replay or stop feedback narration" aria-label="Listen to feedback">🔊</button>
+                    </div>
+                    <div id="feedback-action-row" class="hidden mt-3 pt-2.5 border-t border-emerald-300/60 flex justify-end">
+                        <button id="btn-next-inquiry" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-full border-2 border-white shadow-md">
+                            Next Inquiry →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wildlife Guide + Pounamu Glowing Visual Flask -->
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-5 sm:mb-6">
+                    <div id="level-character" class="z-10 filter drop-shadow-lg"></div>
+                    <div id="level-visual" class="bg-white/95 p-4 sm:p-6 rounded-full shadow-lg border-4 border-emerald-300 text-center flex items-center justify-center min-w-[92px] min-h-[92px] sm:min-w-[128px] sm:min-h-[128px] transition-transform duration-200 animate-pulse-glow"></div>
+                </div>
+            </div>
+
+            <!-- Tactile Pastel Option Cards with Individual Toggle-Speak (🔊) Buttons -->
+            <div id="level-options" class="flex flex-col w-full max-w-2xl gap-3.5 sm:gap-4 shrink-0 px-1"></div>
+
+            <!-- Phase 6: Explicit h-[45svh] Bottom Scroll Cushion -->
+            <div class="w-full shrink-0 pointer-events-none h-[45svh]"></div>
+        </div>
+
+        <!-- Micro-Transition Overlay (Cancelled Immediately via hideLoadingOverlayImmediate()) -->
+        <div id="loading-overlay" class="absolute inset-0 bg-teal-950/30 backdrop-blur-sm z-[55] hidden flex-col items-center justify-center transition-opacity duration-200 opacity-0 pointer-events-none">
+            <div class="text-5xl sm:text-6xl animate-spin mb-3">⚛️</div>
+            <h3 class="heading-serif text-xl sm:text-2xl text-teal-800 bg-white/95 px-7 py-2.5 rounded-full shadow-2xl border-4 border-emerald-300">Preparing Next Investigation…</h3>
+        </div>
+    </div>
+
+    <!-- LEVEL COMPLETE MODAL -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border-8 border-emerald-500 text-center max-w-md w-full transform transition-transform duration-200 scale-90" id="success-box">
+            <div class="text-6xl mb-3 animate-bounce">🧪</div>
+            <h2 class="heading-serif pt-1.5 pb-0.5 text-2xl sm:text-3xl text-emerald-700 mb-2" id="success-title">Ka pai! Stage Complete!</h2>
+            <p class="text-base sm:text-lg font-semibold text-slate-700 mb-6" id="success-msg">You mastered all five field investigations in this lab stage.</p>
+            <div class="flex flex-col gap-3">
+                <button id="btn-next" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg sm:text-xl py-3.5 px-6 rounded-full border-4 border-white w-full shadow-lg">Next Stage ➡️</button>
+                <button id="btn-success-map" type="button" class="game-btn bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold text-base py-2.5 px-6 rounded-full border-2 border-teal-300 w-full">Return to Lab Map</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL (Flagship Kākāpō Celebration) -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border-8 border-amber-500 text-center max-w-md w-full transform transition-transform duration-200 scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 pounamu-grid opacity-30 pointer-events-none"></div>
+            <div id="finale-kakapo" class="relative z-10 flex justify-center mb-2 animate-float"></div>
+            <h2 class="heading-serif pt-1.5 pb-0.5 text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-teal-800 via-emerald-600 to-amber-600 mb-3 relative z-10">
+                Tino pai rawa atu!
+            </h2>
+            <p class="text-base sm:text-lg font-semibold text-slate-700 mb-6 relative z-10">
+                You completed all <strong>50 Core Chemistry Concepts</strong> across Aotearoa! Kākāpō salutes you as a Senior Kaitiaki Chemist.
+            </p>
+            <div class="flex flex-col gap-3 relative z-10">
+                <button id="btn-finale-map" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg sm:text-xl py-3.5 px-6 rounded-full border-4 border-white w-full shadow-lg">Explore Lab Map</button>
+                <button id="btn-restart" type="button" class="game-btn bg-amber-500 hover:bg-amber-400 text-white font-bold text-base py-2.5 px-6 rounded-full border-2 border-white w-full shadow">Reset Progress &amp; Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDUCATOR NOTES & AUDIO SETTINGS MODAL -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-4">
+        <div class="bg-white p-5 sm:p-7 rounded-3xl shadow-2xl border-8 border-teal-600 max-w-2xl w-full transform transition-transform duration-200 scale-90 max-h-[88svh] scroll-area" id="educator-box">
+            <h2 class="heading-serif pt-1.5 pb-0.5 text-2xl sm:text-3xl text-teal-800 mb-4 text-center">
+                Educator Notes: Sweller CLT &amp; Audio Settings
+            </h2>
+
+            <!-- Phase 2 & 5: Respectful Single-Voice Panel + Live #active-voice-badge -->
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="heading-serif text-lg text-teal-900">🔊 Respectful Single-Voice Read-Aloud</h3>
+                    <span id="active-voice-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-teal-900 border border-teal-300">
+                        Voice: Detecting…
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+                    Authentic Te Reo Māori kupu with verified macrons stay visible on screen for cultural literacy. Spoken audio uses one continuous English voice—prioritising natural NZ/AU/GB female voices—translating Te Reo phrases smoothly while keeping <strong>Kākāpō</strong> accent-tuned.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                    <label for="voice-select" class="sr-only">Select Speech Voice</label>
+                    <select id="voice-select" class="flex-1 rounded-xl border-2 border-teal-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-600"></select>
+                    <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm px-4 py-2 rounded-xl border-2 border-white whitespace-nowrap">
+                        🔊 Test Read-Aloud
+                    </button>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Pacing:</span>
+                    <button type="button" data-speed="0.84" class="speed-opt px-3 py-1 rounded-full text-xs font-bold border border-teal-300 bg-white text-teal-900">Steady 0.84×</button>
+                    <button type="button" data-speed="0.96" class="speed-opt px-3 py-1 rounded-full text-xs font-bold border border-teal-600 bg-teal-700 text-white">Normal 0.96×</button>
+                    <button type="button" data-speed="1.08" class="speed-opt px-3 py-1 rounded-full text-xs font-bold border border-teal-300 bg-white text-teal-900">Brisk 1.08×</button>
+                </div>
+            </div>
+
+            <!-- Sweller Cognitive Load Theory Pedagogical Design -->
+            <div class="text-slate-700 space-y-3 mb-5 text-sm leading-relaxed">
+                <p>
+                    <strong>Kākāpō's Advanced Chemistry Journey (Core 50)</strong> scales foundational chemistry for <strong>Ages 10–12 (NZ Curriculum Levels 3–4 / Years 6–8)</strong> using John Sweller's <strong>Cognitive Load Theory (CLT)</strong> paired with Aotearoa experiential inquiry:
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Managing Intrinsic Load (Element Interactivity):</strong> Concepts scaffold systematically across 10 stages (50 concepts)—from <em>Seed</em> (particle states &amp; thermal phase changes) → <em>Sprout</em> (mixtures, reaction rates &amp; everyday changes) → <em>Stem</em> (atoms, environmental pH &amp; polymers) → <em>Bloom</em> (fair testing &amp; kaitiakitanga).</li>
+                    <li><strong>Reducing Extraneous Load (Modality Effect):</strong> Clean single-column layout, concise 18–32 word field scenarios, balanced option triads, and per-option toggle-listen (🔊) controls offload decoding demands onto the auditory channel.</li>
+                    <li><strong>Optimising Germane Load:</strong> Plausible real-world misconceptions replace trivial distractors. Wrong attempts trigger a targeted <em>Field Clue</em>; correct answers display a self-paced <em>Schema Takeaway</em> with uninterrupted narration before advancing via <em>Next Inquiry →</em>.</li>
+                </ul>
+            </div>
+
+            <!-- Phase 5 & 8: Mandatory Peer-Reviewed Sweller CLT Citations (HTTPS DOI + noopener noreferrer) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 text-xs sm:text-sm text-slate-700 space-y-2.5">
+                <h3 class="heading-serif text-base text-slate-900">Academic References (Cognitive Load Theory)</h3>
+                <p class="pl-4 -indent-4">
+                    Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.
+                    <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline break-all">https://doi.org/10.1007/s10648-019-09465-5</a>
+                </p>
+                <p class="pl-4 -indent-4">
+                    Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.
+                    <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline break-all">https://doi.org/10.1023/A:1022193728205</a>
+                </p>
+                <p class="pl-4 -indent-4">
+                    Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.
+                    <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline break-all">https://doi.org/10.1207/s15516709cog1202_4</a>
+                </p>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-teal-700 hover:bg-teal-600 text-white font-extrabold text-lg py-3 px-6 rounded-full border-4 border-white w-full text-center shadow-lg">
+                Close Educator Notes
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. APPLICATION STATE & TIMER HYGIENE (PHASE 7)
+           ===================================================================== */
+        const GameState = {
+            unlockedLevel: 1,
+            completedLevels: new Set(),
+            masteredConcepts: new Set(),
+            qaUnlockAll: false,
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            hasMasteredCurrentQuestion: false,
+            hasAdvancedCurrentQuestion: false,
+            isTransitioning: false,
+            activeFeedbackText: '',
+            speechRate: 0.96,
+            speechRates: [0.96, 0.84, 1.08],
+            selectedVoiceURI: null,
+            pendingTimers: new Set()
+        };
+
+        function scheduleSafeTimer(fn, ms) {
+            const id = setTimeout(() => {
+                GameState.pendingTimers.delete(id);
+                fn();
+            }, ms);
+            GameState.pendingTimers.add(id);
+            return id;
+        }
+
+        function clearPendingTimers() {
+            GameState.pendingTimers.forEach(id => clearTimeout(id));
+            GameState.pendingTimers.clear();
+        }
+
+        function hideLoadingOverlayImmediate() {
+            const loader = document.getElementById('loading-overlay');
+            if (!loader) return;
+            loader.classList.add('hidden', 'opacity-0');
+            loader.classList.remove('flex', 'pointer-events-auto');
+        }
+
+        /* =====================================================================
+           2. DECOUPLED TONE.JS AUDIO ENGINE (PHASE 0 & PHASE 3)
+           ===================================================================== */
+        const SoundManager = {
+            isMusicPlaying: false,
+            isSfxEnabled: true,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureInit() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) {
+                        this.uiSynth = new Tone.Synth({
+                            oscillator: { type: 'sine' },
+                            envelope: { attack: 0.005, decay: 0.08, sustain: 0, release: 0.07 }
+                        }).toDestination();
+                        this.uiSynth.volume.value = -13;
+
+                        this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.01, decay: 0.28, sustain: 0.18, release: 0.9 }
+                        }).toDestination();
+                        this.fxSynth.volume.value = -12;
+
+                        this.errorSynth = new Tone.MembraneSynth({
+                            pitchDecay: 0.05,
+                            octaves: 2,
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.002, decay: 0.18, sustain: 0, release: 0.18 }
+                        }).toDestination();
+                        this.errorSynth.volume.value = -12;
+
+                        this.bgMusic = new Tone.Synth({
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.06, decay: 0.22, sustain: 0.18, release: 0.55 }
+                        }).toDestination();
+                        this.bgMusic.volume.value = -25;
+
+                        const melodies = [
+                            [
+                                { time: '0:0:0', note: 'E4', dur: '8n' },
+                                { time: '0:0:2', note: 'B4', dur: '8n' },
+                                { time: '0:1:0', note: 'G4', dur: '4n' },
+                                { time: '0:2:0', note: 'E5', dur: '8n' },
+                                { time: '0:2:2', note: 'B4', dur: '8n' },
+                                { time: '0:3:0', note: 'G4', dur: '4n' }
+                            ],
+                            [
+                                { time: '0:0:0', note: 'D4', dur: '8n' },
+                                { time: '0:0:2', note: 'A4', dur: '8n' },
+                                { time: '0:1:0', note: 'F#4', dur: '4n' },
+                                { time: '0:2:0', note: 'D5', dur: '8n' },
+                                { time: '0:2:2', note: 'A4', dur: '8n' },
+                                { time: '0:3:0', note: 'F#4', dur: '4n' }
+                            ]
+                        ];
+
+                        this.bgParts = melodies.map(mel => {
+                            const part = new Tone.Part((time, value) => {
+                                try {
+                                    this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                                } catch (_) { /* ignore transport glitch */ }
+                            }, mel);
+                            part.loop = true;
+                            part.loopEnd = '1m';
+                            return part;
+                        });
+
+                        Tone.Transport.loop = true;
+                        Tone.Transport.loopEnd = '16m';
+                        this.bgParts[0].start('0m').stop('8m');
+                        this.bgParts[1].start('8m').stop('16m');
+                        Tone.Transport.schedule((time) => Tone.Transport.bpm.setValueAtTime(112, time), '0m');
+                        Tone.Transport.schedule((time) => Tone.Transport.bpm.setValueAtTime(118, time), '8m');
+
+                        this.initialized = true;
+                    }
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            },
+
+            async playClick(sourceEl = null) {
+                if (!this.isSfxEnabled) return;
+                if (sourceEl && sourceEl.closest && sourceEl.closest('[data-silent-click="true"]')) return;
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && this.uiSynth) {
+                        this.uiSynth.triggerAttackRelease('C6', '32n');
+                    }
+                } catch (_) { /* silent fallback */ }
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && this.fxSynth) {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n', now);
+                        this.fxSynth.triggerAttackRelease(['G5', 'C6', 'E6'], '8n', now + 0.14);
+                    }
+                } catch (_) { /* silent fallback */ }
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && this.errorSynth) {
+                        this.errorSynth.triggerAttackRelease('C2', '8n');
+                    }
+                } catch (_) { /* silent fallback */ }
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.ensureInit();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        btn.classList.remove('bg-teal-800', 'ring-2', 'sm:ring-4', 'ring-emerald-300');
+                        btn.classList.add('bg-emerald-600');
+                        btn.title = 'Toggle Background Music (OFF)';
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        btn.classList.remove('bg-emerald-600');
+                        btn.classList.add('bg-teal-800', 'ring-2', 'sm:ring-4', 'ring-emerald-300');
+                        btn.title = 'Toggle Background Music (ON)';
+                        this.isMusicPlaying = true;
+                    }
+                } catch (_) { /* silent fallback */ }
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (!btn) return;
+                if (this.isSfxEnabled) {
+                    btn.textContent = '🔔';
+                    btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+                    btn.classList.add('bg-teal-600', 'hover:bg-teal-500', 'ring-2', 'sm:ring-4', 'ring-emerald-300');
+                    btn.title = 'Toggle Sound Effects (ON)';
+                    this.playClick();
+                } else {
+                    btn.textContent = '🔕';
+                    btn.classList.remove('bg-teal-600', 'hover:bg-teal-500', 'ring-2', 'sm:ring-4', 'ring-emerald-300');
+                    btn.classList.add('bg-slate-400', 'hover:bg-slate-500');
+                    btn.title = 'Toggle Sound Effects (OFF)';
+                }
+            }
+        };
+
+        /* =====================================================================
+           3. RESPECTFUL SINGLE-VOICE SPEECH ENGINE (PHASE 2, PHASE 3 & PHASE 5)
+           ===================================================================== */
+        const PREFERRED_FEMALE_NAMES = [
+            'molly', 'aria', 'natasha', 'sonia', 'libby', 'karen', 'catherine',
+            'hazel', 'samantha', 'kate', 'serena', 'martha', 'victoria',
+            'google uk english female', 'female', 'zira', 'ava', 'allison'
+        ];
+
+        /* Longest-key-first Chemistry Te Reo Māori -> smooth English spoken map */
+        const englishSpokenMap = {
+            "pāua and kuku (green-lipped mussels)": "abalone and green-lipped mussels",
+            "traditional Māori rēwena bread": "traditional potato sourdough bread",
+            "Kapara Te Hau (Lake Grassmere)": "Lake Grassmere",
+            "Kā Tiritiri o te Moana": "the Southern Alps",
+            "Tino pai rawa atu": "Outstanding work",
+            "Te Mana o te Wai": "the Health of the Water principle",
+            "native kauri trees": "giant native trees",
+            "pāua and kuku": "abalone and green-lipped mussels",
+            "rēwena bread": "potato sourdough bread",
+            "Te Reo Māori": "the Maori language",
+            "Kaitiakitanga": "environmental guardianship",
+            "Pīwakawaka": "fantail",
+            "Aotearoa": "New Zealand",
+            "Kaitiaki": "Guardian",
+            "Pounamu": "greenstone",
+            "Kia ora": "Hello",
+            "Ka pai": "Well done",
+            "rēwena": "potato sourdough",
+            "whānau": "families",
+            "mānuka": "tea-tree",
+            "takahē": "native rail",
+            "kekeno": "New Zealand fur seal",
+            "kōura": "freshwater crayfish",
+            "kauri": "native timber tree",
+            "moana": "ocean",
+            "Māori": "indigenous New Zealand",
+            "pāua": "abalone",
+            "kuku": "green-lipped mussels",
+            "whio": "blue ducks",
+            "ruru": "morepork owl",
+            "tūī": "native songbird",
+            "kea": "mountain parrot",
+            "kai": "food"
+        };
+
+        const sortedSpokenEntries = Object.entries(englishSpokenMap).sort((a, b) => b[0].length - a[0].length);
+
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function scoreVoice(v) {
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            let score = 0;
+
+            if (lang.startsWith('en-nz')) score += 400;
+            else if (lang.startsWith('en-au')) score += 320;
+            else if (lang.startsWith('en-gb')) score += 260;
+            else if (lang.startsWith('en-us')) score += 180;
+            else if (lang.startsWith('en')) score += 100;
+            else return -1;
+
+            if (PREFERRED_FEMALE_NAMES.some(fn => name.includes(fn))) score += 80;
+            if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 40;
+            if (name.includes('male') && !name.includes('female')) score -= 60;
+            return score;
+        }
+
+        function isNonRhoticVoice(voice) {
+            if (!voice) return true;
+            const lang = (voice.lang || '').toLowerCase();
+            const name = (voice.name || '').toLowerCase();
+            if (lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb') || lang.startsWith('en-za')) {
+                return true;
+            }
+            return ['molly', 'aria', 'natasha', 'sonia', 'libby', 'karen', 'catherine', 'hazel', 'kate', 'serena'].some(n => name.includes(n));
+        }
+
+        function sanitizeForSpeech(text, voice) {
+            if (!text) return '';
+            let out = text;
+
+            // 1. Flagship Exception: Accent-aware Kākāpō pronunciation
+            const kakapoSpoken = isNonRhoticVoice(voice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+            out = out.replace(/Kākāpō/gi, kakapoSpoken);
+
+            // 2. Longest-key-first Te Reo Māori -> smooth English equivalents
+            for (const [kupu, english] of sortedSpokenEntries) {
+                const pattern = new RegExp(`(?<![\\p{L}])${escapeRegExp(kupu)}(?![\\p{L}])`, 'giu');
+                out = out.replace(pattern, english);
+            }
+
+            // 3. Chemistry STEM & curriculum token expansions
+            out = out
+                .replace(/H₂O|\bH2O\b/g, 'H 2 O')
+                .replace(/CO₂|\bCO2\b/g, 'C O 2')
+                .replace(/CaCO₃|\bCaCO3\b/g, 'calcium carbonate')
+                .replace(/\bNaCl\b/g, 'sodium chloride')
+                .replace(/\bpH\b/g, 'P H')
+                .replace(/(\d+)\s*°C/g, '$1 degrees Celsius')
+                .replace(/(\d+)%/g, '$1 percent')
+                .replace(/\bNZC\s*L3[–-]4\b/g, 'New Zealand Curriculum Levels 3 to 4')
+                .replace(/\bNZC\b/g, 'New Zealand Curriculum')
+                .replace(/\bCLT\b/g, 'Cognitive Load Theory');
+
+            // 4. Hardened English article & grammar cleanup (with u-consonant guard: unit, universal, useful, usual, one, eu)
+            out = out
+                .replace(/\bthe\s+the\b/gi, 'the')
+                .replace(/\ba\s+fur\s+seals\b/gi, 'a fur seal')
+                .replace(/\b(a)\s+(?=(?!(?:uni|use|usu|one|eu)[a-z]*)[aeiou][a-z]*)/gi, (m, art) => (art === 'A' ? 'An ' : 'an '))
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+
+            return out;
+        }
+
+        const SpeechEngine = {
+            rankedVoices: [],
+            activeVoice: null,
+            activeTargetEl: null,
+            activeKey: null,
+            isSpeaking: false,
+
+            clearHalo() {
+                if (this.activeTargetEl) {
+                    this.activeTargetEl.classList.remove('tts-active');
+                    this.activeTargetEl = null;
+                }
+                this.activeKey = null;
+                this.isSpeaking = false;
+            },
+
+            stop() {
+                try {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (_) { /* silent fallback */ }
+                this.clearHalo();
+            },
+
+            speak(text, targetEl = null, key = null) {
+                try {
+                    if (!('speechSynthesis' in window) || !text) return;
+                    this.stop();
+
+                    const spoken = sanitizeForSpeech(text, this.activeVoice);
+                    const utterance = new SpeechSynthesisUtterance(spoken);
+                    if (this.activeVoice) utterance.voice = this.activeVoice;
+                    utterance.rate = GameState.speechRate;
+                    utterance.pitch = 1.02;
+
+                    this.activeTargetEl = targetEl;
+                    this.activeKey = key || text;
+                    this.isSpeaking = true;
+
+                    utterance.onstart = () => {
+                        if (this.activeTargetEl) this.activeTargetEl.classList.add('tts-active');
+                    };
+                    utterance.onend = () => this.clearHalo();
+                    utterance.onerror = () => this.clearHalo();
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (_) {
+                    this.clearHalo();
+                }
+            },
+
+            toggleSpeak(text, targetEl = null, key = null) {
+                const resolvedKey = key || text;
+                if (this.isSpeaking && this.activeKey === resolvedKey) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, targetEl, resolvedKey);
+            },
+
+            updateVoiceBadge() {
+                const badge = document.getElementById('active-voice-badge');
+                if (!badge) return;
+                if (!this.activeVoice) {
+                    badge.textContent = 'Voice: Browser Default (Kaarkaarpaw)';
+                    return;
+                }
+                const mode = isNonRhoticVoice(this.activeVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                badge.textContent = `${this.activeVoice.lang || 'en'} • ${mode}`;
+            },
+
+            populateSelector() {
+                const select = document.getElementById('voice-select');
+                if (!select) return;
+                select.innerHTML = '';
+
+                if (!this.rankedVoices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Browser English Voice';
+                    select.appendChild(opt);
+                    this.updateVoiceBadge();
+                    return;
+                }
+
+                this.rankedVoices.forEach(v => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang})`;
+                    if (this.activeVoice && v.voiceURI === this.activeVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+                this.updateVoiceBadge();
+            },
+
+            loadVoices() {
+                try {
+                    if (!('speechSynthesis' in window)) {
+                        this.updateVoiceBadge();
+                        return;
+                    }
+                    const voices = window.speechSynthesis.getVoices() || [];
+                    this.rankedVoices = voices
+                        .map(v => ({ voice: v, score: scoreVoice(v) }))
+                        .filter(item => item.score >= 0)
+                        .sort((a, b) => b.score - a.score)
+                        .map(item => item.voice);
+
+                    if (GameState.selectedVoiceURI) {
+                        const matched = this.rankedVoices.find(v => v.voiceURI === GameState.selectedVoiceURI);
+                        this.activeVoice = matched || this.rankedVoices[0] || null;
+                    } else {
+                        this.activeVoice = this.rankedVoices[0] || null;
+                        if (this.activeVoice) GameState.selectedVoiceURI = this.activeVoice.voiceURI;
+                    }
+                    this.populateSelector();
+                } catch (_) {
+                    this.updateVoiceBadge();
+                }
+            }
+        };
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+            SpeechEngine.loadVoices();
+        }
+
+        function setSpeechRate(rate) {
+            GameState.speechRate = rate;
+            const speedBtn = document.getElementById('btn-speed');
+            if (speedBtn) speedBtn.textContent = `${rate.toFixed(2)}×`;
+
+            document.querySelectorAll('.speed-opt').forEach(btn => {
+                const val = parseFloat(btn.dataset.speed);
+                if (Math.abs(val - rate) < 0.01) {
+                    btn.className = 'speed-opt px-3 py-1 rounded-full text-xs font-bold border border-teal-600 bg-teal-700 text-white';
+                } else {
+                    btn.className = 'speed-opt px-3 py-1 rounded-full text-xs font-bold border border-teal-300 bg-white text-teal-900';
+                }
+            });
+        }
+
+        /* =====================================================================
+           4. CORE 50 CHEMISTRY CURRICULUM (PHASE 4: conceptId 1..50, 18-32 WORDS, ±15% BALANCED OPTIONS)
+           ===================================================================== */
+        const levelsData = [
+            {
+                id: 1,
+                stage: "Seed",
+                title: "1. Seed: Matter & Particles",
+                icon: "🧪",
+                subject: "Chemistry Foundations",
+                characterId: "svg-kakapo",
+                questions: [
+                    {
+                        conceptId: 1,
+                        instruction: "Studying why geothermal pools at Rotorua glow turquoise and form white silica crusts means investigating what substances are made of and how they change. Which science is this?",
+                        visualHTML: `<div class="visual-emoji">🧪</div>`,
+                        options: [
+                            "Chemistry, the study of matter, its properties, and how substances interact",
+                            "Astronomy, the study of distant planets, moons, and starlight in space",
+                            "Geology alone, which only weighs rocks without testing chemical reactions"
+                        ],
+                        correctAnswer: "Chemistry, the study of matter, its properties, and how substances interact",
+                        hint: "Think about the branch of science focused on substances, their tiny building blocks, and how they transform when combined.",
+                        successMsg: "Ka pai! Chemistry explains what all matter is made of and how substances interact to form new materials."
+                    },
+                    {
+                        conceptId: 2,
+                        instruction: "While collecting water samples along a Wellington beach, you notice driftwood, sea spray, and invisible coastal breeze. Which scientific rule proves all three are matter?",
+                        visualHTML: `<div class="visual-emoji">🌊</div>`,
+                        options: [
+                            "Each one has mass and takes up physical space, even the invisible air",
+                            "Each one can be clearly seen with your eyes and held in your bare hand",
+                            "Each one stays at the exact same temperature throughout the entire day"
+                        ],
+                        correctAnswer: "Each one has mass and takes up physical space, even the invisible air",
+                        hint: "Remember that gases cannot be grasped in a bare hand, yet an inflated balloon fills space and has measurable weight.",
+                        successMsg: "Spot on! Matter is anything that has mass and occupies volume, including invisible gases like coastal air."
+                    },
+                    {
+                        conceptId: 3,
+                        instruction: "On a frosty morning in Kā Tiritiri o te Moana, a frozen alpine tarn holds its rigid shape without flowing downhill. How are particles arranged inside a solid?",
+                        visualHTML: `<div class="visual-emoji">🧊</div>`,
+                        options: [
+                            "Tightly packed in fixed positions, vibrating gently in place",
+                            "Completely motionless with zero vibration or thermal energy at all",
+                            "Spread far apart, bouncing randomly across the entire frozen lake"
+                        ],
+                        correctAnswer: "Tightly packed in fixed positions, vibrating gently in place",
+                        hint: "Solid particles cannot slide past one another, yet they still carry thermal energy that makes them vibrate.",
+                        successMsg: "Great thinking! Solid particles stay locked in fixed positions and vibrate, giving solids a definite shape and volume."
+                    },
+                    {
+                        conceptId: 4,
+                        instruction: "When you pour cool spring water from a round bottle into a square measuring beaker, the water immediately takes the beaker's shape. Why do liquids flow easily?",
+                        visualHTML: `<div class="visual-emoji">💧</div>`,
+                        options: [
+                            "Their particles stay close together while sliding freely past one another",
+                            "Their particles shrink smaller to squeeze into the corners of the beaker",
+                            "Their particles lose all attraction and fly rapidly toward the ceiling"
+                        ],
+                        correctAnswer: "Their particles stay close together while sliding freely past one another",
+                        hint: "Liquids keep the same volume when poured, so their particles stay near each other rather than flying apart.",
+                        successMsg: "Ka pai! Liquid particles remain close together while sliding over one another, allowing liquids to pour smoothly."
+                    },
+                    {
+                        conceptId: 5,
+                        instruction: "If you press the plunger of a sealed plastic syringe filled only with air, the plunger pushes inward easily. Why can gases be compressed so much more than solids?",
+                        visualHTML: `<div class="visual-emoji">💨</div>`,
+                        options: [
+                            "Gas particles move rapidly with large empty spaces between them",
+                            "Gas particles vanish completely whenever pressure pushes the plunger",
+                            "Gas particles are soft and squishy like miniature sponges in the tube"
+                        ],
+                        correctAnswer: "Gas particles move rapidly with large empty spaces between them",
+                        hint: "Compare how much empty room separates fast-moving gas particles versus tightly packed solid particles.",
+                        successMsg: "Well done! Because gas particles are widely spaced and move freely, applying pressure squeezes them closer together."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                stage: "Seed",
+                title: "2. Seed: Phase Changes & Lab Inquiry",
+                icon: "❄️",
+                subject: "States & Energy",
+                characterId: "svg-kekeno",
+                questions: [
+                    {
+                        conceptId: 6,
+                        instruction: "As spring sunshine warms winter snowpack on Mount Ruapehu, solid snow melts into liquid meltwater feeding local rivers. What happens to water particles during melting?",
+                        visualHTML: `<div class="visual-emoji">☀️🧊</div>`,
+                        options: [
+                            "They absorb heat energy, vibrate faster, and break free from fixed positions",
+                            "They split apart into separate hydrogen and oxygen gases immediately",
+                            "They lose heat energy and pack even tighter into a rigid crystal lattice"
+                        ],
+                        correctAnswer: "They absorb heat energy, vibrate faster, and break free from fixed positions",
+                        hint: "Melting requires adding heat, which gives locked solid particles enough energy to start sliding past one another.",
+                        successMsg: "Exactly right! Absorbing thermal energy lets solid particles overcome their rigid structure and flow as a liquid."
+                    },
+                    {
+                        conceptId: 7,
+                        instruction: "When wet puddles drop below 0°C on a crisp Southland night, liquid water freezes into slippery black ice. What happens to particle motion as water freezes?",
+                        visualHTML: `<div class="visual-emoji">❄️💧</div>`,
+                        options: [
+                            "Particles lose thermal energy, slow down, and lock into a solid structure",
+                            "Particles absorb cold energy from the asphalt to speed up and harden",
+                            "Liquid particles disappear and are replaced by solid mineral glass"
+                        ],
+                        correctAnswer: "Particles lose thermal energy, slow down, and lock into a solid structure",
+                        hint: "Cooling removes heat energy from a liquid, slowing moving particles until attractions lock them firmly in place.",
+                        successMsg: "Ka pai! Freezing occurs when liquid particles lose enough thermal energy to lock into fixed solid positions."
+                    },
+                    {
+                        conceptId: 8,
+                        instruction: "At Kapara Te Hau (Lake Grassmere) in Marlborough, shallow seawater ponds sit in warm wind and sunshine until dry sea salt remains. Which phase change removes the water?",
+                        visualHTML: `<div class="visual-emoji">♨️</div>`,
+                        options: [
+                            "Evaporation, as surface water particles gain enough energy to become gas",
+                            "Condensation, as warm sunlight turns dry wind into solid salt crystals",
+                            "Sublimation, as liquid seawater freezes instantly before disappearing"
+                        ],
+                        correctAnswer: "Evaporation, as surface water particles gain enough energy to become gas",
+                        hint: "Notice the water begins as a liquid in the pond and escapes into the air as invisible water vapour.",
+                        successMsg: "Spot on! During evaporation, energetic liquid particles at the surface escape into the air as water vapour."
+                    },
+                    {
+                        conceptId: 9,
+                        instruction: "When warm, humid coastal air meets a cold glass windowpane, tiny water droplets fog up the glass. What physical process causes this condensation?",
+                        visualHTML: `<div class="visual-emoji">🌫️</div>`,
+                        options: [
+                            "Water vapour loses heat on the cool glass and turns back into liquid droplets",
+                            "Liquid rainwater leaks directly through solid microscopic holes in the glass",
+                            "Cold glass generates brand-new liquid water atoms out of dry nitrogen gas"
+                        ],
+                        correctAnswer: "Water vapour loses heat on the cool glass and turns back into liquid droplets",
+                        hint: "Think about what happens when invisible water vapour in warm air cools down on a chilly surface.",
+                        successMsg: "Great work! Condensation is the reverse of evaporation—cooling gas particles slow down and cluster into liquid droplets."
+                    },
+                    {
+                        conceptId: 10,
+                        instruction: "As a Junior Kaitiaki entering a science laboratory to test stream samples, which practice keeps your investigation both safe and scientifically reliable?",
+                        visualHTML: `<div class="visual-emoji">🔬</div>`,
+                        options: [
+                            "Wearing safety goggles, labelling samples clearly, and recording precise data",
+                            "Tasting each clear water sample quickly to check whether minerals are present",
+                            "Mixing all unknown samples together first to save time during clean-up"
+                        ],
+                        correctAnswer: "Wearing safety goggles, labelling samples clearly, and recording precise data",
+                        hint: "Chemists protect their eyes and keep clear, uncontaminated records instead of guessing or tasting unknown liquids.",
+                        successMsg: "Ka pai! Protective gear, careful labelling, and accurate measurements are the foundation of trustworthy laboratory chemistry."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                stage: "Sprout",
+                title: "3. Sprout: Mixtures & Solutions",
+                icon: "🥣",
+                subject: "Mixtures & Separation",
+                characterId: "svg-kiwi",
+                questions: [
+                    {
+                        conceptId: 11,
+                        instruction: "After heavy rain, a bucket of creek water holds suspended silt, tiny leaves, dissolved minerals, and water. Why do chemists classify this sample as a mixture?",
+                        visualHTML: `<div class="visual-emoji">🥣</div>`,
+                        options: [
+                            "Multiple substances are combined physically without bonding into a new chemical",
+                            "All the leaves and silt have chemically fused into a single pure element",
+                            "Every substance inside the bucket shares the exact same boiling temperature"
+                        ],
+                        correctAnswer: "Multiple substances are combined physically without bonding into a new chemical",
+                        hint: "Ask whether the leaves, silt, and water kept their own identities or transformed into one brand-new substance.",
+                        successMsg: "Great insight! In a mixture, substances mingle physically while each component keeps its original properties."
+                    },
+                    {
+                        conceptId: 12,
+                        instruction: "When you stir sea salt into warm water until the white grains vanish from sight, the salt has not been destroyed. What actually happened to the salt?",
+                        visualHTML: `<div class="visual-emoji">🥄</div>`,
+                        options: [
+                            "It dissolved, spreading evenly as tiny particles throughout the liquid solvent",
+                            "It melted into pure water because salt turns into liquid water when warmed",
+                            "It evaporated straight through the bottom of the glass beaker into the air"
+                        ],
+                        correctAnswer: "It dissolved, spreading evenly as tiny particles throughout the liquid solvent",
+                        hint: "If you evaporated that water later, dry salt would remain—it simply broke into microscopic particles dispersed in water.",
+                        successMsg: "Spot on! Dissolving breaks a solid solute into invisible particles that spread evenly through a liquid solvent."
+                    },
+                    {
+                        conceptId: 13,
+                        instruction: "You compare two jars after ten minutes: Jar A is crystal-clear saltwater, while Jar B has muddy water settling to the bottom. Which jar holds a true solution?",
+                        visualHTML: `<div class="visual-emoji">🫙</div>`,
+                        options: [
+                            "Jar A, because dissolved solute particles stay evenly mixed and never settle",
+                            "Jar B, because visible mud particles make the liquid thicker and heavier",
+                            "Both jars equally, since any liquid containing solid bits is a true solution"
+                        ],
+                        correctAnswer: "Jar A, because dissolved solute particles stay evenly mixed and never settle",
+                        hint: "In a true solution, the dissolved particles are too tiny to see and remain evenly spread even when standing still.",
+                        successMsg: "Ka pai! Clear saltwater is a true solution, whereas muddy creek water that settles over time is a suspension."
+                    },
+                    {
+                        conceptId: 14,
+                        instruction: "During a freshwater survey, you already removed coarse gravel using a wire sieve, leaving fine muddy silt suspended in water. Which separation method removes the fine silt best?",
+                        visualHTML: `<div class="visual-emoji">⏳</div>`,
+                        options: [
+                            "Pouring the sample through filter paper that traps fine insoluble particles",
+                            "Stirring the muddy water faster until the fine rock silt dissolves completely",
+                            "Freezing the entire jar so the silt automatically jumps out of the solid ice"
+                        ],
+                        correctAnswer: "Pouring the sample through filter paper that traps fine insoluble particles",
+                        hint: "Fine silt is insoluble, so you need a barrier with microscopic pores that lets clear water pass while trapping solids.",
+                        successMsg: "Well done! Filtration separates insoluble solids from liquids by catching particles larger than the filter's tiny pores."
+                    },
+                    {
+                        conceptId: 15,
+                        instruction: "Tearing scrap paper into small squares differs fundamentally from burning dry kindling into ash and smoke. What scientific evidence proves burning is a chemical reaction?",
+                        visualHTML: `<div class="visual-emoji">🔥</div>`,
+                        options: [
+                            "New substances with completely different properties form from the original wood",
+                            "The wood simply splits into smaller wooden pieces that stay chemically alike",
+                            "The wood temporarily melts into liquid before cooling back into solid timber"
+                        ],
+                        correctAnswer: "New substances with completely different properties form from the original wood",
+                        hint: "Look for signs that the starting material transformed into brand-new substances rather than merely changing size.",
+                        successMsg: "Awesome! A chemical reaction rearranges atoms to create new substances—like ash and gases—with entirely new properties."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                stage: "Sprout",
+                title: "4. Sprout: Reaction Energy & Rates",
+                icon: "🌋",
+                subject: "Rates & Energy",
+                characterId: "svg-huntaway",
+                questions: [
+                    {
+                        conceptId: 16,
+                        instruction: "When vinegar (a mild acid) meets baking soda (a carbonate) in a flask, vigorous fizzing erupts immediately. What scientific evidence proves a chemical reaction occurred?",
+                        visualHTML: `<div class="visual-emoji">🌋</div>`,
+                        options: [
+                            "A brand-new gas, carbon dioxide, is generated as bubbles from the reactants",
+                            "The baking soda merely dissolved like sugar without forming anything new",
+                            "Trapped air pockets inside the glass flask escaped when liquid hit bottom"
+                        ],
+                        correctAnswer: "A brand-new gas, carbon dioxide, is generated as bubbles from the reactants",
+                        hint: "Bubbles forming spontaneously without boiling is a classic indicator that a new gas is being produced.",
+                        successMsg: "Ka pai! Acids react with carbonates to release CO₂ gas—the same chemistry that slowly sculpts Waitomo limestone caves."
+                    },
+                    {
+                        conceptId: 17,
+                        instruction: "In a fair test, you drop equal spoons of sugar into cold water and warm water without stirring. Why does the sugar dissolve noticeably faster in the warm water?",
+                        visualHTML: `<div class="visual-emoji">🌡️</div>`,
+                        options: [
+                            "Higher thermal energy makes water particles move faster and collide more often",
+                            "Warm water melts solid sugar into pure liquid water before it hits bottom",
+                            "Cold water contains fewer water particles inside the cup than warm water does"
+                        ],
+                        correctAnswer: "Higher thermal energy makes water particles move faster and collide more often",
+                        hint: "Remember kinetic energy: warmer water particles zip around faster and knock sugar particles loose more rapidly.",
+                        successMsg: "Spot on! Increasing temperature boosts particle speed and collision frequency, making solutes dissolve much faster."
+                    },
+                    {
+                        conceptId: 18,
+                        instruction: "Why do whānau store fresh milk, kai, and leftovers inside a refrigerator at 4°C instead of leaving them out on a warm sunny kitchen bench?",
+                        visualHTML: `<div class="visual-emoji">🥶</div>`,
+                        options: [
+                            "Lower temperatures slow particle motion and the chemical reactions that spoil food",
+                            "Cold air destroys every chemical bond in food so reactions stop permanently",
+                            "Refrigerators pump every molecule of oxygen gas out of sealed plastic lunchboxes"
+                        ],
+                        correctAnswer: "Lower temperatures slow particle motion and the chemical reactions that spoil food",
+                        hint: "Just as warming speeds up reactions, cooling reduces particle energy and slows reaction rates down.",
+                        successMsg: "Great reasoning! Cooler temperatures slow particle collisions, reducing spoilage reactions and microbial growth."
+                    },
+                    {
+                        conceptId: 19,
+                        instruction: "In the school lab, you pour two clear, colourless solutions together and a vivid bright yellow solid suddenly clouds the beaker. What does this unexpected change reveal?",
+                        visualHTML: `<div class="visual-emoji">🎨</div>`,
+                        options: [
+                            "A chemical reaction occurred, creating a new insoluble solid called a precipitate",
+                            "One clear liquid simply coated the outside of the glass beaker in yellow paint",
+                            "Classroom light bent differently simply because the liquid level rose higher"
+                        ],
+                        correctAnswer: "A chemical reaction occurred, creating a new insoluble solid called a precipitate",
+                        hint: "Combining two colourless liquids would not produce a new colour or cloudy solid unless their particles reacted chemically.",
+                        successMsg: "Ka pai! An unexpected colour shift or forming a solid precipitate is strong evidence of a chemical reaction."
+                    },
+                    {
+                        conceptId: 20,
+                        instruction: "Inside a hot oven, runny cake batter made of flour, eggs, sugar, and baking powder transforms into a firm, airy sponge. Why is baking classified as a chemical change?",
+                        visualHTML: `<div class="visual-emoji">🧁</div>`,
+                        options: [
+                            "Heat drives reactions that release rising gas bubbles and permanently set proteins",
+                            "The oven merely dries out liquid moisture so the batter hardens like wet clay",
+                            "The ingredients only swap positions without changing their chemical structures"
+                        ],
+                        correctAnswer: "Heat drives reactions that release rising gas bubbles and permanently set proteins",
+                        hint: "Ask yourself whether adding water back to a baked cake could ever turn it back into raw egg and runny batter.",
+                        successMsg: "Well done! Baking triggers irreversible chemical reactions—including gas release and protein setting—forming new substances."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                stage: "Sprout",
+                title: "5. Sprout: Everyday Aotearoa Chemistry",
+                icon: "🔄",
+                subject: "Real-World Changes",
+                characterId: "svg-kea",
+                questions: [
+                    {
+                        conceptId: 21,
+                        instruction: "When making traditional Māori rēwena bread, a live potato-and-yeast starter makes dense dough swell into a light, spongy loaf. What chemical process forms those air pockets?",
+                        visualHTML: `<div class="visual-emoji">🍞</div>`,
+                        options: [
+                            "Fermentation, as living yeast converts natural sugars into carbon dioxide gas",
+                            "Evaporation, as kneading traps cold air permanently inside dry flour grains",
+                            "Condensation, as warm dough absorbs liquid moisture from the kitchen ceiling"
+                        ],
+                        correctAnswer: "Fermentation, as living yeast converts natural sugars into carbon dioxide gas",
+                        hint: "Microscopic yeast cells feed on sugars and breathe out a harmless gas that gets caught inside stretchy dough.",
+                        successMsg: "Ka pai! During fermentation, yeast breaks down sugars and releases CO₂ gas, giving rēwena bread its airy rise."
+                    },
+                    {
+                        conceptId: 22,
+                        instruction: "On alpine ski fields, ice melts into liquid water on sunny afternoons and refreezes into solid ice overnight. Why are phase changes classified as reversible physical changes?",
+                        visualHTML: `<div class="visual-emoji">🔄</div>`,
+                        options: [
+                            "No new substance forms, and reversing the temperature restores the original state",
+                            "Water atoms mutate into ice atoms and then transform back into water atoms",
+                            "Every physical change requires adding a special chemical catalyst to reverse"
+                        ],
+                        correctAnswer: "No new substance forms, and reversing the temperature restores the original state",
+                        hint: "Whether solid ice or liquid water, the molecules remain H₂O—only their energy and spacing changed.",
+                        successMsg: "Spot on! Reversible physical changes alter state or shape without changing the underlying chemical identity of matter."
+                    },
+                    {
+                        conceptId: 23,
+                        instruction: "Once a campfire burns dry mānuka branches into grey ash, smoke, and water vapour, cooling the ash will never rebuild the branch. Why is combustion an irreversible change?",
+                        visualHTML: `<div class="visual-emoji">🚫</div>`,
+                        options: [
+                            "The wood's atoms rearranged permanently into new substances and escaped gases",
+                            "The ash stays too warm and will slowly reassemble into wood over several weeks",
+                            "Burning only works outdoors where wind carries intact wood particles sideways"
+                        ],
+                        correctAnswer: "The wood's atoms rearranged permanently into new substances and escaped gases",
+                        hint: "Consider how the original chemical bonds broke apart and where the invisible gases went during burning.",
+                        successMsg: "Great work! Combustion breaks original bonds and produces brand-new substances, making it an irreversible chemical change."
+                    },
+                    {
+                        conceptId: 24,
+                        instruction: "Boat trailers and iron fences along Aotearoa's windy coastline rust much faster than iron stored dry indoors. Which two environmental ingredients react with iron to form rust?",
+                        visualHTML: `<div class="visual-emoji">🧲</div>`,
+                        options: [
+                            "Oxygen from the air and water, sped up further by dissolved coastal sea salt",
+                            "Pure nitrogen gas and cold moonlight reflecting off the ocean surface",
+                            "Dry beach sand scratching hidden orange paint off the inside of the metal"
+                        ],
+                        correctAnswer: "Oxygen from the air and water, sped up further by dissolved coastal sea salt",
+                        hint: "Iron needs both an atmospheric gas and moisture to corrode into iron oxide, and salty sea spray accelerates it.",
+                        successMsg: "Ka pai! Rusting is a slow oxidation reaction between iron, oxygen, and water—and salt spray speeds up corrosion."
+                    },
+                    {
+                        conceptId: 25,
+                        instruction: "If you dissolve as much Epsom salt as possible in hot water and let the solution cool undisturbed, sharp geometric crystals slowly grow. How do these crystals form?",
+                        visualHTML: `<div class="visual-emoji">💎</div>`,
+                        options: [
+                            "As water cools or evaporates, dissolved particles lock into repeating ordered patterns",
+                            "Tiny invisible seeds drifting from the air sprout roots inside the glass beaker",
+                            "The glass container sheds flat microscopic shards that glue neatly onto the bottom"
+                        ],
+                        correctAnswer: "As water cools or evaporates, dissolved particles lock into repeating ordered patterns",
+                        hint: "Crystals show flat faces and sharp angles because their particles stack together in neat, repeating geometric rows.",
+                        successMsg: "Awesome! Crystallisation occurs when dissolved particles come out of solution and arrange into an ordered crystal lattice."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                stage: "Sprout",
+                title: "6. Sprout: Liquid Properties & Forces",
+                icon: "🧼",
+                subject: "Fluid Chemistry",
+                characterId: "svg-whio",
+                questions: [
+                    {
+                        conceptId: 26,
+                        instruction: "Where a freshwater river enters an Aotearoa estuary, lighter fresh water often layers above denser salty seawater. What physical property does density measure?",
+                        visualHTML: `<div class="visual-emoji">⚖️</div>`,
+                        options: [
+                            "How much mass is packed into a given volume of a substance",
+                            "How cloudy or brightly coloured a liquid appears in sunlight",
+                            "How loudly a liquid splashes when poured into a tall cylinder"
+                        ],
+                        correctAnswer: "How much mass is packed into a given volume of a substance",
+                        hint: "Seawater has extra dissolved salt packed into the same litre of space, making each litre heavier than fresh water.",
+                        successMsg: "Spot on! Density compares mass per unit volume—less dense fluids like fresh water or oil float atop denser ones."
+                    },
+                    {
+                        conceptId: 27,
+                        instruction: "Along calm stream pools where whio feed, tiny pond-skater insects glide smoothly across the water without sinking. Which molecular property creates this elastic surface 'skin'?",
+                        visualHTML: `<div class="visual-emoji">🕷️</div>`,
+                        options: [
+                            "Surface tension, caused by water molecules pulling tightly together at the surface",
+                            "Magnetic attraction between iron pebbles on the streambed and the insect's legs",
+                            "A permanent sheet of clear frozen ice floating atop every warm summer pool"
+                        ],
+                        correctAnswer: "Surface tension, caused by water molecules pulling tightly together at the surface",
+                        hint: "Water molecules strongly attract their neighbours; at the surface, that inward pull acts like a stretched skin.",
+                        successMsg: "Ka pai! Cohesive attraction among water molecules creates surface tension strong enough to support lightweight insects."
+                    },
+                    {
+                        conceptId: 28,
+                        instruction: "When you touch a single drop of dishwashing liquid to pepper floating on water, the pepper darts rapidly toward the bowl's edges. How does soap alter the water?",
+                        visualHTML: `<div class="visual-emoji">🧼</div>`,
+                        options: [
+                            "Soap acts as a surfactant, weakening surface tension by disrupting water's pull",
+                            "Soap makes the water heavier than steel so the pepper gets launched sideways",
+                            "Soap chemically dissolves solid black pepper into an invisible gas immediately"
+                        ],
+                        correctAnswer: "Soap acts as a surfactant, weakening surface tension by disrupting water's pull",
+                        hint: "Soap molecules wedge between surface water molecules, breaking that tight elastic pull right where the drop lands.",
+                        successMsg: "Great insight! Surfactants lower water's surface tension, helping water spread out and lift grease and dirt away."
+                    },
+                    {
+                        conceptId: 29,
+                        instruction: "Bending a plastic glow-stick snaps an inner glass vial so two liquids mix and emit cool green light without heating up. What energy change powers this glow?",
+                        visualHTML: `<div class="visual-emoji">🌟</div>`,
+                        options: [
+                            "Stored chemical energy converts directly into light energy via chemiluminescence",
+                            "Friction from bending the plastic heats a hidden metal wire until it glows",
+                            "The plastic tube records daytime sunlight and replays it like a small battery"
+                        ],
+                        correctAnswer: "Stored chemical energy converts directly into light energy via chemiluminescence",
+                        hint: "Because the tube stays cool and uses no electricity, the light energy comes directly from mixing two chemicals.",
+                        successMsg: "Well done! Chemiluminescence releases chemical reaction energy directly as light—similar to bioluminescence in glowworms!"
+                    },
+                    {
+                        conceptId: 30,
+                        instruction: "Even from down the hallway, you quickly notice the scent of warm baking or fragrant mānuka oil opened across the room. Which particle process carries scents through still air?",
+                        visualHTML: `<div class="visual-emoji">👃</div>`,
+                        options: [
+                            "Diffusion, as volatile gas molecules spread from high to low concentration",
+                            "Gravity pulling heavy scent droplets straight upward toward everyone's nose",
+                            "Sound waves carrying tiny solid food crumbs across the room in straight lines"
+                        ],
+                        correctAnswer: "Diffusion, as volatile gas molecules spread from high to low concentration",
+                        hint: "Gas molecules move randomly in all directions, gradually spreading from where they are crowded to where they are scarce.",
+                        successMsg: "Ka pai! Diffusion is the natural spreading of particles from areas of higher concentration to areas of lower concentration."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                stage: "Stem",
+                title: "7. Stem: Atoms, Elements & Molecules",
+                icon: "⚛️",
+                subject: "Atomic Architecture",
+                characterId: "svg-tui",
+                questions: [
+                    {
+                        conceptId: 31,
+                        instruction: "From towering native kauri trees to tiny grains of quartz sand, every material object in the universe is built from submicroscopic units. What are these fundamental building blocks?",
+                        visualHTML: `<div class="visual-emoji">⚛️</div>`,
+                        options: [
+                            "Atoms, the smallest units of an element that keep its chemical identity",
+                            "Cells, which build both living forest trees and non-living metal rocks alike",
+                            "Crystals, which only exist inside shiny gemstones and coastal sea salt"
+                        ],
+                        correctAnswer: "Atoms, the smallest units of an element that keep its chemical identity",
+                        hint: "Living organisms are made of cells, which are themselves assembled from trillions of far tinier chemical building blocks.",
+                        successMsg: "Spot on! Atoms are the fundamental chemical building blocks of all matter—both living and non-living."
+                    },
+                    {
+                        conceptId: 32,
+                        instruction: "Pure copper wire conducts electricity reliably because every single atom inside it is identical. What do chemists call a pure substance made of only one kind of atom?",
+                        visualHTML: `<div class="visual-emoji">🌈</div>`,
+                        options: [
+                            "An element, which cannot be broken down into simpler substances chemically",
+                            "A mixture, because millions of copper atoms are sitting side by side",
+                            "A solution, because solid copper can be melted inside a hot metal furnace"
+                        ],
+                        correctAnswer: "An element, which cannot be broken down into simpler substances chemically",
+                        hint: "Pure gold, oxygen, and copper each contain just one unique atomic type—think of the basic chemical alphabet.",
+                        successMsg: "Ka pai! An element consists of only one type of atom and serves as a pure building block for compounds."
+                    },
+                    {
+                        conceptId: 33,
+                        instruction: "Scientists worldwide rely on the Periodic Table instead of memorising random element lists. How does the Periodic Table help chemists predict an element's behaviour?",
+                        visualHTML: `<div class="visual-emoji">📊</div>`,
+                        options: [
+                            "It organises elements by atomic number so elements in the same column share traits",
+                            "It arranges elements alphabetically from A to Z so names are easy to look up",
+                            "It sorts elements strictly by which country discovered them first in history"
+                        ],
+                        correctAnswer: "It organises elements by atomic number so elements in the same column share traits",
+                        hint: "Look at the Periodic Table's vertical groups—elements stacked in the same family react in remarkably similar ways.",
+                        successMsg: "Awesome! The Periodic Table organises elements by atomic structure, revealing repeating patterns in reactivity and properties."
+                    },
+                    {
+                        conceptId: 34,
+                        instruction: "Pure sodium explodes in water and chlorine is a toxic gas, yet bonded together they form everyday table salt (NaCl). Why do compounds differ so drastically from their elements?",
+                        visualHTML: `<div class="visual-emoji">🤝</div>`,
+                        options: [
+                            "Chemical bonding creates a new substance with completely different properties",
+                            "Mixing two reactive elements cancels out their mass so nothing hazardous remains",
+                            "Sodium and chlorine atoms stay separate and merely disguise each other's colour"
+                        ],
+                        correctAnswer: "Chemical bonding creates a new substance with completely different properties",
+                        hint: "When atoms bond chemically into a compound, the resulting material behaves as an entirely brand-new substance.",
+                        successMsg: "Great insight! Compounds have unique properties completely distinct from the separate elements chemically bonded inside them."
+                    },
+                    {
+                        conceptId: 35,
+                        instruction: "Every pure water molecule carries the chemical formula H₂O. What exact atomic recipe does the small subscript '2' in H₂O communicate to a chemist?",
+                        visualHTML: `<div class="visual-emoji">💧⚛️</div>`,
+                        options: [
+                            "Each water molecule contains two hydrogen atoms bonded to one oxygen atom",
+                            "Each water molecule contains two oxygen atoms bonded to one hydrogen atom",
+                            "Water is a mixture of two cups of hydrogen liquid stirred with one cup of air"
+                        ],
+                        correctAnswer: "Each water molecule contains two hydrogen atoms bonded to one oxygen atom",
+                        hint: "A subscript number applies directly to the element symbol written immediately before it.",
+                        successMsg: "Ka pai! Chemical formulas act as exact molecular recipes: H₂O always means two hydrogen atoms bonded to one oxygen atom."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                stage: "Stem",
+                title: "8. Stem: Acids, Bases & Environmental pH",
+                icon: "🍋",
+                subject: "pH & Indicators",
+                characterId: "svg-ruru",
+                questions: [
+                    {
+                        conceptId: 36,
+                        instruction: "As a citizen scientist testing rainwater and fruit extracts, you use a pH meter rather than tasting unknown liquids. Which pH range identifies an acidic solution?",
+                        visualHTML: `<div class="visual-emoji">🍋</div>`,
+                        options: [
+                            "A pH below 7, where lower numbers indicate stronger acidity",
+                            "A pH above 7, where higher numbers indicate stronger acidity",
+                            "Exactly pH 7, because all natural liquids share the same pH value"
+                        ],
+                        correctAnswer: "A pH below 7, where lower numbers indicate stronger acidity",
+                        hint: "The pH scale runs from 0 to 14 with 7 right in the middle—acids occupy the lower half below 7.",
+                        successMsg: "Spot on! Acids measure below pH 7, and testing safely with meters or indicators avoids ever tasting unknowns."
+                    },
+                    {
+                        conceptId: 37,
+                        instruction: "Baking soda solution and soapy household cleaners belong to the chemical opposite of acids, called bases (or alkalis when dissolved). Where do bases sit on the pH scale?",
+                        visualHTML: `<div class="visual-emoji">🧴</div>`,
+                        options: [
+                            "Above pH 7 up to 14, and they can neutralise acids when mixed carefully",
+                            "Below pH 3, making them even more corrosive and acidic than lemon juice",
+                            "At pH 0, because bases contain zero dissolved particles inside water"
+                        ],
+                        correctAnswer: "Above pH 7 up to 14, and they can neutralise acids when mixed carefully",
+                        hint: "Since acids sit below 7 and neutral sits at 7, bases occupy the upper half of the 0-to-14 scale.",
+                        successMsg: "Ka pai! Bases measure above pH 7 and react with acids in neutralisation reactions."
+                    },
+                    {
+                        conceptId: 38,
+                        instruction: "Under Te Mana o te Wai, healthy Aotearoa streams supporting native fish and kōura stay close to neutral pH. What pH value represents a chemically neutral liquid like pure water?",
+                        visualHTML: `<div class="visual-emoji">🏞️</div>`,
+                        options: [
+                            "pH 7, sitting right at the balanced midpoint between acidic and basic",
+                            "pH 1, showing it is the very first and purest liquid on the pH scale",
+                            "pH 14, meaning it has reached full strength for supporting stream life"
+                        ],
+                        correctAnswer: "pH 7, sitting right at the balanced midpoint between acidic and basic",
+                        hint: "Think of the exact middle of the 0-to-14 pH scale—neither acidic nor basic.",
+                        successMsg: "Well done! Pure water sits at neutral pH 7, and keeping waterways near neutral protects sensitive freshwater life."
+                    },
+                    {
+                        conceptId: 39,
+                        instruction: "Red cabbage juice holds natural anthocyanin pigments that turn bright pink in vinegar and blue-green in baking soda water. What scientific role does red cabbage juice play here?",
+                        visualHTML: `<div class="visual-emoji">🥬</div>`,
+                        options: [
+                            "A pH indicator, changing colour reliably to show whether a solution is acidic or basic",
+                            "A food dye that tints every clear household liquid the exact same purple shade",
+                            "A neutraliser that instantly converts strong acids into clean, pure drinking water"
+                        ],
+                        correctAnswer: "A pH indicator, changing colour reliably to show whether a solution is acidic or basic",
+                        hint: "Think of the scientific name for a substance whose colour shift 'indicates' a solution's pH level.",
+                        successMsg: "Ka pai! Indicators change molecular structure across pH levels, giving chemists a clear visual colour signal."
+                    },
+                    {
+                        conceptId: 40,
+                        instruction: "When oceans absorb excess carbon dioxide (CO₂) from the atmosphere, seawater becomes slightly more acidic. How does this chemistry threaten pāua and kuku (green-lipped mussels)?",
+                        visualHTML: `<div class="visual-emoji">🐚</div>`,
+                        options: [
+                            "Higher acidity lowers carbonate levels and weakens their calcium carbonate shells",
+                            "Higher acidity freezes coastal water solid before shellfish can filter food",
+                            "Higher acidity turns seawater into fresh water by removing all dissolved salt"
+                        ],
+                        correctAnswer: "Higher acidity lowers carbonate levels and weakens their calcium carbonate shells",
+                        hint: "Remember how mild acids react with carbonates—shellfish build their protective shells out of calcium carbonate.",
+                        successMsg: "Vital kaitiakitanga insight! Ocean acidification lowers seawater pH, making it harder for pāua and kuku to build strong shells."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                stage: "Stem",
+                title: "9. Stem: Polymers, Catalysts & Special Reactions",
+                icon: "🔗",
+                subject: "Applied Systems",
+                characterId: "svg-takahe",
+                questions: [
+                    {
+                        conceptId: 41,
+                        instruction: "Stretchy rubber bands, sturdy drink bottles, and natural plant cellulose all share a distinctive molecular structure. What defines a polymer in chemistry?",
+                        visualHTML: `<div class="visual-emoji">🔗</div>`,
+                        options: [
+                            "Long chain-like molecules built by linking thousands of repeating smaller units",
+                            "A single giant atom heavy enough to inspect using a simple magnifying glass",
+                            "Any shiny metal alloy melted together from two different colourful ores"
+                        ],
+                        correctAnswer: "Long chain-like molecules built by linking thousands of repeating smaller units",
+                        hint: "The prefix 'poly' means 'many'—imagine thousands of molecular paperclips chained into long flexible strands.",
+                        successMsg: "Spot on! Polymers are long chains of repeating units, giving materials like cellulose, wool, and plastics strength and flexibility."
+                    },
+                    {
+                        conceptId: 42,
+                        instruction: "When you roll cornflour oobleck or polymer slime briskly between your palms, it feels solid—yet it oozes like a liquid when still. What explains this unusual behaviour?",
+                        visualHTML: `<div class="visual-emoji">🧪</div>`,
+                        options: [
+                            "Its viscosity changes under sudden force, making it a non-Newtonian fluid",
+                            "Your warm hands rapidly freeze and re-melt the mixture every half second",
+                            "The liquid evaporates instantly when squeezed and reappears when you let go"
+                        ],
+                        correctAnswer: "Its viscosity changes under sudden force, making it a non-Newtonian fluid",
+                        hint: "Unlike ordinary water, whose flow stays steady, this fluid thickens up when you apply sudden pressure.",
+                        successMsg: "Ka pai! Non-Newtonian fluids change their thickness (viscosity) depending on how much force or stress is applied."
+                    },
+                    {
+                        conceptId: 43,
+                        instruction: "In the classic 'elephant toothpaste' reaction, adding a tiny pinch of yeast to hydrogen peroxide makes warm oxygen foam erupt instantly. What role does a catalyst play?",
+                        visualHTML: `<div class="visual-emoji">⚡</div>`,
+                        options: [
+                            "It speeds up a chemical reaction dramatically without being permanently used up",
+                            "It acts as the main fuel that burns completely away to create all the foam",
+                            "It cools the flask down so the bubbling reaction halts after two seconds"
+                        ],
+                        correctAnswer: "It speeds up a chemical reaction dramatically without being permanently used up",
+                        hint: "A catalyst lowers the effort needed for particles to react while staying chemically unchanged and ready to work again.",
+                        successMsg: "Awesome! Catalysts—including biological enzymes inside living cells—accelerate reactions without being consumed."
+                    },
+                    {
+                        conceptId: 44,
+                        instruction: "Oil and water naturally separate into two layers, yet adding egg yolk in mayonnaise or soap during grease cleanup blends them smoothly. How does an emulsifier work?",
+                        visualHTML: `<div class="visual-emoji">🤝🧴</div>`,
+                        options: [
+                            "Its molecules have one water-loving end and one oil-loving end bridging both liquids",
+                            "It chemically converts every greasy oil droplet into pure freshwater molecules",
+                            "It freezes the liquid oil into solid pebbles that sink evenly to the bottom"
+                        ],
+                        correctAnswer: "Its molecules have one water-loving end and one oil-loving end bridging both liquids",
+                        hint: "Picture a molecular bridge holding onto water on one side and gripping an oil droplet on the other side.",
+                        successMsg: "Ka pai! Emulsifiers stabilise tiny droplets of oil suspended in water, forming a smooth, stable emulsion."
+                    },
+                    {
+                        conceptId: 45,
+                        instruction: "Many people assume the air we breathe is pure oxygen, yet Earth's atmosphere is a crucial gas mixture. Which two gases make up roughly 99% of dry air?",
+                        visualHTML: `<div class="visual-emoji">🌬️</div>`,
+                        options: [
+                            "About 78% nitrogen and 21% oxygen, plus tiny traces of argon and CO₂",
+                            "About 90% pure oxygen and 10% carbon dioxide released by forest trees",
+                            "About 50% hydrogen gas and 50% helium gas floating above the clouds"
+                        ],
+                        correctAnswer: "About 78% nitrogen and 21% oxygen, plus tiny traces of argon and CO₂",
+                        hint: "Oxygen keeps us alive, but a much less reactive gas makes up nearly four-fifths of Earth's atmosphere.",
+                        successMsg: "Well done! Dry air is roughly 78% nitrogen and 21% oxygen—if oxygen were much higher, fires would burn uncontrollably!"
+                    }
+                ]
+            },
+            {
+                id: 10,
+                stage: "Bloom",
+                title: "10. Bloom: The Kaitiaki Chemist",
+                icon: "🎓",
+                subject: "Inquiry & Kaitiakitanga",
+                characterId: "svg-piwakawaka",
+                questions: [
+                    {
+                        conceptId: 46,
+                        instruction: "You want to test whether warm water dissolves salt faster than cold water. To keep your investigation a scientifically fair test, which design rule must you follow?",
+                        visualHTML: `<div class="visual-emoji">📏</div>`,
+                        options: [
+                            "Change only water temperature while keeping salt mass, water volume, and stirring equal",
+                            "Change water temperature, salt mass, and stirring speed all at the same time",
+                            "Use two different solids—sea salt in the warm cup and beach sand in the cold cup"
+                        ],
+                        correctAnswer: "Change only water temperature while keeping salt mass, water volume, and stirring equal",
+                        hint: "If you vary multiple factors at once, you cannot prove which factor actually caused the faster dissolving.",
+                        successMsg: "Ka pai! A fair test changes just one independent variable while keeping all controlled variables constant."
+                    },
+                    {
+                        conceptId: 47,
+                        instruction: "Conventional petroleum plastics persist in Aotearoa's oceans for centuries, harming seabirds and marine life. How are green chemists tackling this polymer challenge?",
+                        visualHTML: `<div class="visual-emoji">🌱</div>`,
+                        options: [
+                            "Designing biodegradable polymers from renewable plant starches that break down safely",
+                            "Manufacturing synthetic plastics twice as thick so they sink permanently out of sight",
+                            "Eliminating all molecular bonds so packaging is built purely from liquid water"
+                        ],
+                        correctAnswer: "Designing biodegradable polymers from renewable plant starches that break down safely",
+                        hint: "Green chemistry creates practical materials that perform well and then return harmlessly to natural ecological cycles.",
+                        successMsg: "Brilliant kaitiakitanga! Biodegradable plant-based polymers help reduce persistent plastic pollution in our moana."
+                    },
+                    {
+                        conceptId: 48,
+                        instruction: "Suppose you notice an unlabelled bottle of clear liquid on a school science bench. What is the safest, most responsible action for a Junior Kaitiaki Chemist?",
+                        visualHTML: `<div class="visual-emoji">🥽</div>`,
+                        options: [
+                            "Leave it untouched, keep classmates clear, and alert a teacher immediately",
+                            "Sniff deeply directly over the open bottle neck to identify the chemical",
+                            "Pour it straight down the nearest classroom sink to dispose of it quickly"
+                        ],
+                        correctAnswer: "Leave it untouched, keep classmates clear, and alert a teacher immediately",
+                        hint: "Many hazardous acids, bases, and solvents look identical to water—never sniff, touch, or pour unknowns blindly.",
+                        successMsg: "Spot on! Responsible chemists treat every unlabelled substance as potentially hazardous and report it to a trained adult."
+                    },
+                    {
+                        conceptId: 49,
+                        instruction: "Someone claims that every 'chemical' is unnatural and dangerous. How should an informed young chemist respond using scientific evidence?",
+                        visualHTML: `<div class="visual-emoji">🧠</div>`,
+                        options: [
+                            "All matter—including water and fruit—is chemical; safety depends on type and dose",
+                            "Only glowing synthetic liquids created inside industrial labs count as chemicals",
+                            "Natural substances found in wild plants are always completely harmless in any dose"
+                        ],
+                        correctAnswer: "All matter—including water and fruit—is chemical; safety depends on type and dose",
+                        hint: "Remember Level 1: water (H₂O) and vitamin C are chemicals too, while some natural plant toxins can be harmful.",
+                        successMsg: "Ka pai! All matter is chemical—understanding properties, concentrations, and reactions empowers safe, informed choices."
+                    },
+                    {
+                        conceptId: 50,
+                        instruction: "After hillside clearing, a local stream's pH drops and cloudy silt increases. Using your chemistry and kaitiakitanga toolkit, which response best supports stream recovery?",
+                        visualHTML: `<div class="visual-emoji">🎓</div>`,
+                        options: [
+                            "Log pH and clarity data, share findings, and restore riparian plants to filter runoff",
+                            "Pour household bleach into the stream to turn the cloudy water crystal clear",
+                            "Ignore the readings because flowing rivers automatically destroy all pollutants"
+                        ],
+                        correctAnswer: "Log pH and clarity data, share findings, and restore riparian plants to filter runoff",
+                        hint: "Combine careful scientific monitoring with natural plant filtration rather than adding harsh chemicals to a living waterway.",
+                        successMsg: "Tino pai rawa atu! Combining careful chemical monitoring with riparian planting protects Te Mana o te Wai for future generations."
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           5. UTILITIES: FISHER-YATES SHUFFLE & ECO-CHEMISTRY CONFETTI
+           ===================================================================== */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function burstEcoChemConfetti(x, y) {
+            const symbols = ['⚛️', '🧪', '🌿', '💧', '✨', '🔬'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-2xl sm:text-3xl drop-shadow-md';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 145;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 860);
+            }
+        }
+
+        /* =====================================================================
+           6. HUB, MASTERY STARS & FEEDBACK BANNER RENDERING (PHASE 3 & PHASE 7)
+           ===================================================================== */
+        function renderProgressStars(level) {
+            const progressContainer = document.getElementById('level-progress');
+            if (!progressContainer || !level) return;
+            progressContainer.innerHTML = '';
+            level.questions.forEach(q => {
+                const icon = document.createElement('span');
+                icon.textContent = '🧪';
+                const mastered = GameState.masteredConcepts.has(q.conceptId);
+                icon.className = `text-[11px] sm:text-lg drop-shadow-sm ${mastered ? 'star-filled' : 'star-empty'}`;
+                icon.setAttribute('aria-label', mastered ? `Concept ${q.conceptId} mastered` : `Concept ${q.conceptId} pending`);
+                progressContainer.appendChild(icon);
+            });
+        }
+
+        function renderHub() {
+            const totalConcepts = levelsData.reduce((sum, l) => sum + l.questions.length, 0);
+            const progressBadge = document.getElementById('hub-progress-badge');
+            if (progressBadge) {
+                progressBadge.textContent = `${GameState.masteredConcepts.size} / ${totalConcepts} Concepts • ${GameState.completedLevels.size} / ${levelsData.length} Stages`;
+            }
+
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            if (qaBtn) {
+                if (GameState.qaUnlockAll) {
+                    qaBtn.textContent = '🔓 QA Unlock All: ON';
+                    qaBtn.className = 'game-btn px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold border-2 border-emerald-200';
+                } else {
+                    qaBtn.textContent = '🔓 QA Unlock All: OFF';
+                    qaBtn.className = 'game-btn px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold border-2 border-amber-300';
+                }
+            }
+
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+
+            levelsData.forEach(level => {
+                const isLocked = !GameState.qaUnlockAll && level.id > GameState.unlockedLevel;
+                const isCompleted = GameState.completedLevels.has(level.id);
+                const masteredInStage = level.questions.filter(q => GameState.masteredConcepts.has(q.conceptId)).length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-4 text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    isLocked
+                        ? 'bg-slate-200/90 border-white level-locked text-slate-400'
+                        : isCompleted
+                            ? 'bg-emerald-50/95 border-emerald-400 hover:bg-emerald-100/90 shadow-md'
+                            : 'bg-white/95 border-white hover:bg-emerald-50 shadow-md'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-3xl sm:text-4xl drop-shadow-sm shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const textWrap = document.createElement('div');
+                textWrap.className = 'flex-1 min-w-0';
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'heading-serif text-base sm:text-xl text-slate-800 leading-snug';
+                titleDiv.textContent = level.title;
+
+                const subDiv = document.createElement('div');
+                subDiv.className = `text-xs sm:text-sm font-bold uppercase tracking-wider mt-0.5 ${isLocked ? 'text-slate-400' : 'text-emerald-700'}`;
+                subDiv.textContent = level.subject;
+
+                textWrap.appendChild(titleDiv);
+                textWrap.appendChild(subDiv);
+
+                const statusWrap = document.createElement('div');
+                statusWrap.className = 'shrink-0 flex flex-col items-end gap-1';
+
+                const badge = document.createElement('span');
+                if (isCompleted) {
+                    badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white';
+                    badge.textContent = '✓ Done';
+                } else if (isLocked) {
+                    badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-600';
+                    badge.textContent = 'Locked';
+                } else {
+                    badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800';
+                    badge.textContent = level.stage;
+                }
+                statusWrap.appendChild(badge);
+
+                if (!isLocked) {
+                    const countSpan = document.createElement('span');
+                    countSpan.className = 'text-[11px] font-bold text-slate-500';
+                    countSpan.textContent = `${masteredInStage} / ${level.questions.length}`;
+                    statusWrap.appendChild(countSpan);
+                }
+
+                btn.appendChild(iconDiv);
+                btn.appendChild(textWrap);
+                btn.appendChild(statusWrap);
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => {
+                        if (GameState.isTransitioning) return;
+                        SoundManager.playClick(btn);
+                        loadLevel(level, false);
+                    });
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function hideFeedbackBanner() {
+            const banner = document.getElementById('feedback-banner');
+            const actionRow = document.getElementById('feedback-action-row');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.classList.remove('tts-active');
+            }
+            if (actionRow) actionRow.classList.add('hidden');
+            GameState.activeFeedbackText = '';
+        }
+
+        function showFeedbackBanner(type, text, isFinalQuestion = false) {
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const label = document.getElementById('feedback-label');
+            const body = document.getElementById('feedback-text');
+            const actionRow = document.getElementById('feedback-action-row');
+            const nextBtn = document.getElementById('btn-next-inquiry');
+            if (!banner || !icon || !label || !body) return;
+
+            GameState.activeFeedbackText = text;
+            body.textContent = text;
+
+            if (type === 'success') {
+                banner.className = 'w-full mb-4 rounded-2xl p-3.5 sm:p-4 text-left shadow-lg border-4 bg-emerald-50 border-emerald-400 text-emerald-950 transition-all duration-300';
+                icon.textContent = '🌟';
+                label.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-800';
+                label.textContent = 'Schema Takeaway';
+                if (actionRow && nextBtn) {
+                    nextBtn.textContent = isFinalQuestion ? 'Complete Stage →' : 'Next Inquiry →';
+                    actionRow.classList.remove('hidden');
+                }
+            } else {
+                banner.className = 'w-full mb-4 rounded-2xl p-3.5 sm:p-4 text-left shadow-lg border-4 bg-amber-50 border-amber-300 text-amber-950 transition-all duration-300';
+                icon.textContent = '🧭';
+                label.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800';
+                label.textContent = 'Field Clue';
+                if (actionRow) actionRow.classList.add('hidden');
+            }
+
+            banner.classList.remove('hidden');
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+            hideFeedbackBanner();
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            renderProgressStars(level);
+
+            document.getElementById('level-stage-badge').textContent = `Stage ${level.id} • ${level.stage}`;
+            document.getElementById('level-q-counter').textContent = `Concept #${currentQ.conceptId} (${GameState.currentQuestionIndex + 1}/${level.questions.length})`;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = currentQ.visualHTML;
+
+            const charTemplate = document.getElementById(level.characterId);
+            const charEl = document.getElementById('level-character');
+            charEl.innerHTML = charTemplate ? charTemplate.innerHTML : '';
+            charEl.className = 'z-10 filter drop-shadow-lg animate-float';
+
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            const pastelPalettes = [
+                'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-slate-800',
+                'bg-teal-50 hover:bg-teal-100 border-teal-300 text-slate-800',
+                'bg-amber-50 hover:bg-amber-100 border-amber-300 text-slate-800'
+            ];
+
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((optText, idx) => {
+                const cardWrapper = document.createElement('div');
+                cardWrapper.className = `game-btn ${pastelPalettes[idx % pastelPalettes.length]} rounded-2xl border-4 w-full shadow-md flex items-stretch overflow-hidden`;
+
+                const answerBtn = document.createElement('button');
+                answerBtn.type = 'button';
+                answerBtn.className = 'option-answer-btn flex-1 text-left font-bold text-base sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 leading-snug flex items-center focus:outline-none';
+                answerBtn.textContent = optText;
+                answerBtn.addEventListener('click', () => checkAnswer(optText, level, cardWrapper));
+
+                const listenBtn = document.createElement('button');
+                listenBtn.type = 'button';
+                listenBtn.setAttribute('data-silent-click', 'true');
+                listenBtn.className = 'option-listen-btn shrink-0 w-12 sm:w-14 bg-white/75 hover:bg-white border-l-2 border-black/10 flex items-center justify-center text-lg sm:text-xl text-indigo-700 focus:outline-none';
+                listenBtn.setAttribute('aria-label', `Listen to option: ${optText}`);
+                listenBtn.title = 'Listen or stop option narration';
+                listenBtn.textContent = '🔊';
+                listenBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    SpeechEngine.toggleSpeak(optText, cardWrapper, `opt-${currentQ.conceptId}-${idx}`);
+                });
+
+                cardWrapper.appendChild(answerBtn);
+                cardWrapper.appendChild(listenBtn);
+                optionsContainer.appendChild(cardWrapper);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+        }
+
+        function checkAnswer(selected, level, cardWrapper) {
+            if (GameState.hasMasteredCurrentQuestion || GameState.isTransitioning) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.querySelectorAll('#level-options .option-answer-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.hasMasteredCurrentQuestion = true;
+                GameState.masteredConcepts.add(currentQ.conceptId);
+                renderProgressStars(level);
+
+                SoundManager.playSuccess();
+                allAnswerBtns.forEach(b => { b.disabled = true; });
+
+                cardWrapper.className = 'game-btn bg-emerald-400 border-emerald-600 text-slate-950 rounded-2xl border-4 w-full scale-[1.01] shadow-xl flex items-stretch overflow-hidden transition-transform duration-300';
+
+                const rect = cardWrapper.getBoundingClientRect();
+                burstEcoChemConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-bounce-fast');
+
+                const isFinalQ = GameState.currentQuestionIndex >= level.questions.length - 1;
+                showFeedbackBanner('success', currentQ.successMsg, isFinalQ);
+
+                const banner = document.getElementById('feedback-banner');
+                SpeechEngine.speak(currentQ.successMsg, banner, `takeaway-${currentQ.conceptId}`);
+
+                document.getElementById('level-playarea').scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                SoundManager.playError();
+
+                const originalClass = cardWrapper.className;
+                cardWrapper.className = 'game-btn bg-rose-500 border-rose-700 text-white rounded-2xl border-4 w-full shadow-md flex items-stretch overflow-hidden';
+                scheduleSafeTimer(() => {
+                    if (!GameState.hasMasteredCurrentQuestion) {
+                        cardWrapper.className = originalClass;
+                    }
+                }, 500);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                scheduleSafeTimer(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.hasMasteredCurrentQuestion) charEl.classList.add('animate-float');
+                }, 440);
+
+                showFeedbackBanner('clue', currentQ.hint, false);
+                const banner = document.getElementById('feedback-banner');
+                SpeechEngine.speak(`Field clue: ${currentQ.hint}`, banner, `clue-${currentQ.conceptId}`);
+            }
+        }
+
+        /* Phase 3 & 7: Self-Paced, Idempotent Advance Guarded by hasAdvancedCurrentQuestion & isTransitioning */
+        function advanceCurrentInquiry() {
+            const level = GameState.currentLevelObj;
+            if (!level || !GameState.hasMasteredCurrentQuestion || GameState.hasAdvancedCurrentQuestion || GameState.isTransitioning) {
+                return;
+            }
+            GameState.hasAdvancedCurrentQuestion = true;
+            GameState.isTransitioning = true;
+            SpeechEngine.stop();
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                const loader = document.getElementById('loading-overlay');
+                if (loader) {
+                    loader.classList.remove('hidden');
+                    loader.classList.add('flex', 'pointer-events-auto');
+                    scheduleSafeTimer(() => loader.classList.remove('opacity-0'), 10);
+                }
+
+                scheduleSafeTimer(() => {
+                    GameState.currentQuestionIndex++;
+                    loadLevel(level, true);
+                }, 320);
+            } else {
+                GameState.completedLevels.add(level.id);
+                if (GameState.unlockedLevel === level.id && level.id < levelsData.length) {
+                    GameState.unlockedLevel++;
+                }
+                GameState.isTransitioning = false;
+
+                if (level.id === levelsData.length) {
+                    const modal = document.getElementById('modal-finale');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('finale-box').classList.remove('scale-90'), 10);
+                    SpeechEngine.speak(
+                        "Tino pai rawa atu! You completed all 50 chemistry concepts across Aotearoa. Kākāpō salutes you as a Senior Kaitiaki Chemist!",
+                        null,
+                        'finale-msg'
+                    );
+                } else {
+                    document.getElementById('success-title').textContent = `Ka pai! Stage ${level.id} Complete!`;
+                    document.getElementById('success-msg').textContent = `You completed "${level.title}" and unlocked Stage ${level.id + 1}.`;
+                    const modal = document.getElementById('modal-success');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('success-box').classList.remove('scale-90'), 10);
+                    SpeechEngine.speak(
+                        `Ka pai! You completed Stage ${level.id} and unlocked the next lab stage.`,
+                        null,
+                        `stage-complete-${level.id}`
+                    );
+                }
+            }
+        }
+
+        function returnToHub() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.currentScreen = 'hub';
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function closeModal(modalId, boxId) {
+            const box = document.getElementById(boxId);
+            const modal = document.getElementById(modalId);
+            if (box) box.classList.add('scale-90');
+            scheduleSafeTimer(() => { if (modal) modal.classList.add('hidden'); }, 180);
+        }
+
+        /* Phase 7: Complete Journey & QA State Reset */
+        function restartJourneyAndResetQa() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.unlockedLevel = 1;
+            GameState.qaUnlockAll = false;
+            GameState.completedLevels.clear();
+            GameState.masteredConcepts.clear();
+            GameState.currentLevelObj = null;
+            GameState.currentQuestionIndex = 0;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+
+            closeModal('modal-finale', 'finale-box');
+            scheduleSafeTimer(returnToHub, 190);
+        }
+
+        /* =====================================================================
+           7. SINGLE-BIND INITIALISATION (ZERO DUPLICATES, ACCESSIBILITY & ESCAPE)
+           ===================================================================== */
+        window.addEventListener('load', () => {
+            // Mount flagship Kākāpō SVG in Hub banner & Finale modal
+            const kakapoMarkup = document.getElementById('svg-kakapo').innerHTML;
+            const hubBadge = document.getElementById('hub-kakapo-badge');
+            if (hubBadge) {
+                hubBadge.innerHTML = kakapoMarkup;
+                const svg = hubBadge.querySelector('svg');
+                if (svg) svg.setAttribute('class', 'w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md');
+            }
+            const finaleKakapo = document.getElementById('finale-kakapo');
+            if (finaleKakapo) {
+                finaleKakapo.innerHTML = kakapoMarkup;
+            }
+
+            // QA Unlock All toggle
+            document.getElementById('btn-qa-unlock').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                GameState.qaUnlockAll = !GameState.qaUnlockAll;
+                renderHub();
+            });
+
+            // Unblocked Back to Map (works even mid-transition)
+            document.getElementById('btn-back').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                returnToHub();
+            });
+
+            // Self-Paced Next Inquiry / Complete Stage button
+            document.getElementById('btn-next-inquiry').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                advanceCurrentInquiry();
+            });
+
+            // Feedback Banner Replay / Stop toggle
+            document.getElementById('btn-listen-feedback').addEventListener('click', () => {
+                if (!GameState.activeFeedbackText) return;
+                const banner = document.getElementById('feedback-banner');
+                SpeechEngine.toggleSpeak(GameState.activeFeedbackText, banner, 'active-feedback');
+            });
+
+            // Stage Complete Modal Controls
+            document.getElementById('btn-next').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                SpeechEngine.stop();
+                closeModal('modal-success', 'success-box');
+                const nextId = GameState.currentLevelObj ? GameState.currentLevelObj.id + 1 : 1;
+                const nextLevel = levelsData.find(l => l.id === nextId);
+                if (nextLevel) {
+                    scheduleSafeTimer(() => loadLevel(nextLevel, false), 200);
+                } else {
+                    scheduleSafeTimer(returnToHub, 200);
+                }
+            });
+
+            document.getElementById('btn-success-map').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                SpeechEngine.stop();
+                closeModal('modal-success', 'success-box');
+                scheduleSafeTimer(returnToHub, 190);
+            });
+
+            // Finale Modal Controls
+            document.getElementById('btn-finale-map').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                SpeechEngine.stop();
+                closeModal('modal-finale', 'finale-box');
+                scheduleSafeTimer(returnToHub, 190);
+            });
+
+            document.getElementById('btn-restart').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                restartJourneyAndResetQa();
+            });
+
+            // Prompt Toggle-Speak (Top 🔊 Button & Keyboard-Accessible Instruction Box)
+            const toggleCurrentPromptSpeech = () => {
+                if (GameState.currentScreen === 'hub') {
+                    const hubText = document.getElementById('hub-instruction').textContent;
+                    SpeechEngine.toggleSpeak(hubText, null, 'hub-prompt');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    const box = document.getElementById('instruction-box');
+                    SpeechEngine.toggleSpeak(q.instruction, box, `prompt-${q.conceptId}`);
+                }
+            };
+
+            document.getElementById('btn-speech').addEventListener('click', toggleCurrentPromptSpeech);
+
+            const instructionBox = document.getElementById('instruction-box');
+            instructionBox.addEventListener('click', toggleCurrentPromptSpeech);
+            instructionBox.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCurrentPromptSpeech();
+                }
+            });
+
+            // Top Speed Cycle Button
+            document.getElementById('btn-speed').addEventListener('click', (e) => {
+                SoundManager.playClick(e.currentTarget);
+                const idx = GameState.speechRates.findIndex(r => Math.abs(r - GameState.speechRate) < 0.01);
+                const nextRate = GameState.speechRates[(idx + 1) % GameState.speechRates.length];
+                setSpeechRate(nextRate);
+            });
+
+            // Educator Modal Speed Buttons
+            document.querySelectorAll('.speed-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    SoundManager.playClick(btn);
+                    setSpeechRate(parseFloat(btn.dataset.speed));
+                });
+            });
+
+            // Educator Modal Voice Selector & Chemistry-Tailored Test Read-Aloud
+            document.getElementById('voice-select').addEventListener('change', (e) => {
+                GameState.selectedVoiceURI = e.target.value;
+                SpeechEngine.activeVoice = SpeechEngine.rankedVoices.find(v => v.voiceURI === e.target.value) || SpeechEngine.activeVoice;
+                SpeechEngine.updateVoiceBadge();
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SpeechEngine.toggleSpeak(
+                    "Kia ora! Welcome to Kākāpō's Advanced Chemistry Journey across Aotearoa. Today we test H₂O, CO₂, 4°C storage, and stream pH under Te Mana o te Wai.",
+                    null,
+                    'test-voice-sample'
+                );
+            });
+
+            // Educator Notes Open / Close (Guarded by isTransitioning + Speech Halt)
+            const openEducatorModal = (e) => {
+                if (GameState.isTransitioning) return;
+                SoundManager.playClick(e.currentTarget);
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                scheduleSafeTimer(() => document.getElementById('educator-box').classList.remove('scale-90'), 10);
+            };
+
+            const closeEducatorModal = (playClickSound = true) => {
+                if (playClickSound) SoundManager.playClick();
+                SpeechEngine.stop();
+                closeModal('modal-educator', 'educator-box');
+            };
+
+            document.getElementById('btn-educator').addEventListener('click', openEducatorModal);
+            document.getElementById('btn-close-educator').addEventListener('click', () => closeEducatorModal(true));
+
+            // Decoupled Music & SFX Toggles
+            document.getElementById('btn-music').addEventListener('click', () => SoundManager.toggleMusic());
+            document.getElementById('btn-sfx').addEventListener('click', () => SoundManager.toggleSfx());
+
+            // Global Keyboard Accessibility (Escape closes Educator Notes; Enter advances mastered inquiry)
+            document.addEventListener('keydown', (e) => {
+                const eduModal = document.getElementById('modal-educator');
+                const eduOpen = eduModal && !eduModal.classList.contains('hidden');
+
+                if (e.key === 'Escape' && eduOpen) {
+                    e.preventDefault();
+                    closeEducatorModal(false);
+                    return;
+                }
+
+                if (e.key === 'Enter' && !eduOpen && GameState.currentScreen === 'level' && GameState.hasMasteredCurrentQuestion && !GameState.hasAdvancedCurrentQuestion) {
+                    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+                    if (activeTag !== 'BUTTON' && document.activeElement !== instructionBox) {
+                        e.preventDefault();
+                        SoundManager.playClick();
+                        advanceCurrentInquiry();
+                    }
+                }
+            });
+
+            setSpeechRate(0.96);
+            SpeechEngine.loadVoices();
+            renderHub();
+        });
+    </script>
+</body>
+</html>
